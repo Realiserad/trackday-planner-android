@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Trackday Planner</string>
+    <color name="ic_launcher_background">#FFC94A</color>
+
+    <!-- Common -->
+    <string name="back">Back</string>
+    <string name="cancel">Cancel</string>
+    <string name="ok">OK</string>
+    <string name="delete">Delete</string>
+
+    <!-- Home -->
+    <string name="home_title">Trackday Planner</string>
+    <string name="settings">Settings</string>
+    <string name="new_trackday">New trackday</string>
+    <string name="trackdays_on">Trackdays on</string>
+    <string name="showing_tomorrow">It\'s after 17:00, so showing tomorrow.</string>
+    <string name="allow_location">Allow location</string>
+    <string name="no_trackday_found">No trackday found</string>
+    <string name="no_trackday_nearby">No saved trackday within %1$d km on this date.</string>
+    <string name="no_trackday_on_date">No saved trackday on this date.</string>
+    <string name="create_trackday">Create trackday</string>
+    <string name="other_trackdays">Other saved trackdays</string>
+    <string name="location_found">Searching near your location.</string>
+    <string name="location_loading">Finding your location…</string>
+    <string name="location_no_permission">Location not allowed, so showing every saved trackday on this date.</string>
+    <string name="location_unavailable">Location unavailable, so showing every saved trackday on this date.</string>
+    <string name="first_session_at">First session %1$s</string>
+    <string name="km_away">%1$.0f km away</string>
+    <string name="your_group_is">Your group: %1$s</string>
+    <string name="groups_are">Groups: %1$s</string>
+
+    <!-- Settings -->
+    <string name="language">Language</string>
+    <string name="language_system">Phone\'s language</string>
+    <string name="language_english" translatable="false">English</string>
+    <string name="language_swedish" translatable="false">Svenska</string>
+    <string name="wet_track_rule">Wet track rule</string>
+    <string name="wet_track_rule_explanation">A session needs rain tyres if it rains at least this much during the session, or if the track is still wet from earlier rain. How fast the track dries is estimated from the amount of rain, air temperature, wind, sun, humidity and whether bikes are on track.</string>
+    <string name="rain_threshold">Rain threshold (mm/h)</string>
+    <string name="lunch_icon">Lunch icon</string>
+    <string name="lunch_icon_coffee">Coffee</string>
+    <string name="lunch_icon_meat">Meat</string>
+    <string name="lunch_icon_soup">Soup</string>
+    <string name="lunch_icon_salad">Salad</string>
+    <string name="about">About</string>
+    <string name="developed_by">Developed by Bastian Fredriksson</string>
+    <string name="built_from_commit">Built from commit %1$s</string>
+    <string name="built_from_unknown_commit">Built from an unknown commit</string>
+
+    <!-- Licenses -->
+    <string name="licenses">Licenses</string>
+    <string name="licenses_weather_title">Weather data</string>
+    <string name="licenses_weather">Forecasts and radar nowcasts from the Norwegian Meteorological Institute (MET Norway), shown on yr.no. Licensed under NLOD 2.0 and CC BY 4.0.</string>
+    <string name="licenses_tracks_title">Track locations</string>
+    <string name="licenses_tracks">Coordinates of the built-in tracks from OpenStreetMap, © OpenStreetMap contributors. Licensed under ODbL 1.0.</string>
+    <string name="track_photos_title">Track photos</string>
+    <string name="track_photos">From Wikimedia Commons:</string>
+    <string name="other_tracks_photo">Other tracks</string>
+    <string name="photo_credit">%1$s: %2$s, %3$s</string>
+    <string name="licenses_libraries_title">Open-source libraries</string>
+    <string name="licenses_libraries">Licensed under the Apache License 2.0:</string>
+    <string name="licenses_libraries_other">Under other licenses:</string>
+    <string-array name="open_source_libraries" translatable="false">
+        <item>Jetpack Compose (UI, Material 3, Material Icons)</item>
+        <item>AndroidX Activity</item>
+        <item>AndroidX Core</item>
+        <item>AndroidX Lifecycle</item>
+        <item>Kotlin standard library</item>
+        <item>kotlinx.coroutines</item>
+    </string-array>
+    <string-array name="open_source_libraries_other" translatable="false">
+        <item>JSch: BSD 3-Clause License</item>
+        <item>Bouncy Castle: MIT License</item>
+    </string-array>
+
+    <!-- Edit trackday -->
+    <string name="edit_trackday">Edit trackday</string>
+    <string name="current_location">Current location</string>
+    <string name="saved_location">Saved location</string>
+    <string name="where">Where</string>
+    <string name="choose_track">Choose track</string>
+    <string name="name_label">Name (track or organizer)</string>
+    <string name="sessions">Sessions</string>
+    <string name="groups_label">Groups, in running order</string>
+    <string name="groups_hint">Separate with commas, e.g. Green, Blue, Red</string>
+    <string name="default_groups">Green, Blue, Red</string>
+    <string name="session_minutes">Session (min)</string>
+    <string name="pause_minutes">Pause (min)</string>
+    <string name="sessions_per_group">Sessions per group</string>
+    <string name="first_session">First session</string>
+    <string name="lunch_break">Lunch break</string>
+    <string name="lunch_at">Lunch at</string>
+    <string name="lunch_minutes">Lunch (min)</string>
+    <string name="save_trackday">Save trackday</string>
+    <string name="error_location_not_ready">Your location isn\'t available yet. Pick a track instead.</string>
+    <string name="error_no_place">Pick a track or use your current location.</string>
+    <string name="error_no_name">Give the trackday a name.</string>
+    <string name="error_no_groups">Add at least one group, separated by commas.</string>
+    <string name="error_session_length">Session length must be a whole number of minutes.</string>
+    <string name="error_pause">Pause must be a whole number of minutes.</string>
+    <string name="error_sessions">Number of sessions must be a whole number.</string>
+    <string name="error_first_session">Write the first session time as HH:MM, for example 09:00.</string>
+    <string name="error_lunch_time">Write the lunch time as HH:MM, for example 13:00.</string>
+    <string name="error_lunch_length">Lunch length must be a whole number of minutes.</string>
+    <string name="error_session_too_short">Session length must be more than 0 minutes.</string>
+    <string name="error_negative_pause">Pause can\'t be negative.</string>
+    <string name="error_no_sessions">Number of sessions must be at least 1.</string>
+    <string name="error_lunch_too_short">Lunch must be longer than 0 minutes.</string>
+    <string name="error_lunch_past_midnight">The day doesn\'t fit before midnight.</string>
+    <string name="error_sessions_past_midnight">The sessions don\'t fit before midnight.</string>
+
+    <!-- Plan -->
+    <string name="forecast_outdated">The forecast couldn\'t be updated. Refresh</string>
+    <string name="delete_trackday">Delete trackday</string>
+    <string name="select_group_hint">Select your group to see your sessions and which tyres to use.</string>
+    <string name="trackday_over">All your sessions are over.</string>
+    <string name="delete_trackday_question">Delete trackday?</string>
+    <string name="delete_trackday_message">%1$s on %2$s will be removed.</string>
+    <string name="your_group">Your group</string>
+    <string name="forecast_loading">Getting the forecast from yr.no…</string>
+    <string name="forecast_failed">Couldn\'t get the forecast: %1$s</string>
+    <string name="forecast_http_error">the weather service answered HTTP %1$d</string>
+    <string name="forecast_no_connection">no internet connection</string>
+    <string name="forecast_timeout">the weather service didn\'t answer in time</string>
+    <string name="try_again">Try again</string>
+    <string name="weather">%1$s %2$d °C</string>
+    <string name="dries_in">Dries in %1$s</string>
+    <plurals name="duration_hours">
+        <item quantity="one">%1$d hour</item>
+        <item quantity="other">%1$d hours</item>
+    </plurals>
+    <plurals name="duration_minutes">
+        <item quantity="one">%1$d minute</item>
+        <item quantity="other">%1$d minutes</item>
+    </plurals>
+    <string name="duration_hours_minutes">%1$s and %2$s</string>
+    <string name="wet_until">Wet until %1$s</string>
+    <string name="wet_beyond_forecast">Wet to the end of the forecast</string>
+    <string name="switch_to">↻ Switch to %1$s</string>
+    <string name="session_number">Session %1$d</string>
+    <plurals name="session_number_minutes_left">
+        <item quantity="one">Session %1$d · %2$d minute left</item>
+        <item quantity="other">Session %1$d · %2$d minutes left</item>
+    </plurals>
+    <plurals name="session_number_in_minutes">
+        <item quantity="one">Session %1$d · in %2$d minute</item>
+        <item quantity="other">Session %1$d · in %2$d minutes</item>
+    </plurals>
+    <plurals name="session_number_in_hours">
+        <item quantity="one">Session %1$d · in %2$d hour</item>
+        <item quantity="other">Session %1$d · in %2$d hours</item>
+    </plurals>
+    <string name="lunch">Lunch</string>
+    <string name="tyre_rain">Rain tyres</string>
+    <string name="tyre_slick">Slicks</string>
+    <string name="no_forecast">No forecast</string>
+    <string name="no_forecast_for_time">No forecast for this time</string>
+    <string name="no_rain">No rain</string>
+    <string name="up_to_rate">Up to %1$.1f mm/h</string>
+
+    <!-- Sync with pr.pico.sh -->
+    <string name="sync_title">Sync location</string>
+    <string name="sync_target" translatable="false">repo:slug</string>
+    <string name="sync_target_error">Write it as repo:slug, using letters, digits, - and _</string>
+    <string name="sync_loading">Loading trackdays from pr.pico.sh…</string>
+    <string name="sync_failed">Couldn\'t load the trackdays from pr.pico.sh: %1$s. Showing those saved on the phone.</string>
+    <string name="sync_no_connection">no internet connection</string>
+    <string name="sync_timeout">pr.pico.sh didn\'t answer in time</string>
+    <string name="sync_server_error">pr.pico.sh answered \"%1$s\"</string>
+    <string name="sync_bad_data">the trackdays there couldn\'t be read (%1$s)</string>
+    <string name="not_saved">Not saved</string>
+    <string name="not_saved_message">The change couldn\'t be saved to pr.pico.sh: %1$s. Nothing was changed.</string>
+</resources>

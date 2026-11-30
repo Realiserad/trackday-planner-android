@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Trackday Planner</string>
+
+    <!-- Common -->
+    <string name="back">Tillbaka</string>
+    <string name="cancel">Avbryt</string>
+    <string name="ok">OK</string>
+    <string name="delete">Ta bort</string>
+
+    <!-- Home -->
+    <string name="home_title">Trackday Planner</string>
+    <string name="settings">Inställningar</string>
+    <string name="new_trackday">Ny bandag</string>
+    <string name="trackdays_on">Bandagar den</string>
+    <string name="showing_tomorrow">Klockan är efter 17:00, så morgondagen visas.</string>
+    <string name="allow_location">Tillåt plats</string>
+    <string name="no_trackday_found">Ingen bandag hittades</string>
+    <string name="no_trackday_nearby">Ingen sparad bandag inom %1$d km det här datumet.</string>
+    <string name="no_trackday_on_date">Ingen sparad bandag det här datumet.</string>
+    <string name="create_trackday">Skapa bandag</string>
+    <string name="other_trackdays">Andra sparade bandagar</string>
+    <string name="location_found">Söker nära din plats.</string>
+    <string name="location_loading">Hämtar din plats…</string>
+    <string name="location_no_permission">Platsåtkomst är inte tillåten, så alla sparade bandagar det här datumet visas.</string>
+    <string name="location_unavailable">Platsen är inte tillgänglig, så alla sparade bandagar det här datumet visas.</string>
+    <string name="first_session_at">Första pass %1$s</string>
+    <string name="km_away">%1$.0f km bort</string>
+    <string name="your_group_is">Din grupp: %1$s</string>
+    <string name="groups_are">Grupper: %1$s</string>
+
+    <!-- Settings -->
+    <string name="language">Språk</string>
+    <string name="language_system">Telefonens språk</string>
+    <string name="wet_track_rule">Regel för blöt bana</string>
+    <string name="wet_track_rule_explanation">Ett pass kräver regndäck om det regnar minst så här mycket under passet, eller om banan fortfarande är blöt efter tidigare regn. Hur snabbt banan torkar uppskattas utifrån regnmängd, lufttemperatur, vind, sol, luftfuktighet och om det är motorcyklar på banan.</string>
+    <string name="rain_threshold">Regngräns (mm/h)</string>
+    <string name="lunch_icon">Lunchikon</string>
+    <string name="lunch_icon_coffee">Kaffe</string>
+    <string name="lunch_icon_meat">Kött</string>
+    <string name="lunch_icon_soup">Soppa</string>
+    <string name="lunch_icon_salad">Sallad</string>
+    <string name="about">Om appen</string>
+    <string name="developed_by">Utvecklad av Bastian Fredriksson</string>
+    <string name="built_from_commit">Byggd från commit %1$s</string>
+    <string name="built_from_unknown_commit">Byggd från en okänd commit</string>
+
+    <!-- Licenses -->
+    <string name="licenses">Licenser</string>
+    <string name="licenses_weather_title">Väderdata</string>
+    <string name="licenses_weather">Prognoser och radarbaserade korttidsprognoser från Norska meteorologiska institutet (MET Norway), som visas på yr.no. Licensierade under NLOD 2.0 och CC BY 4.0.</string>
+    <string name="licenses_tracks_title">Banornas platser</string>
+    <string name="licenses_tracks">De inbyggda banornas koordinater kommer från OpenStreetMap, © OpenStreetMap-bidragsgivare. Licensierade under ODbL 1.0.</string>
+    <string name="track_photos_title">Banfoton</string>
+    <string name="track_photos">Från Wikimedia Commons:</string>
+    <string name="other_tracks_photo">Övriga banor</string>
+    <string name="photo_credit">%1$s: %2$s, %3$s</string>
+    <string name="licenses_libraries_title">Bibliotek med öppen källkod</string>
+    <string name="licenses_libraries">Licensierade under Apache License 2.0:</string>
+    <string name="licenses_libraries_other">Under andra licenser:</string>
+
+    <!-- Edit trackday -->
+    <string name="edit_trackday">Redigera bandag</string>
+    <string name="current_location">Nuvarande plats</string>
+    <string name="saved_location">Sparad plats</string>
+    <string name="where">Var</string>
+    <string name="choose_track">Välj bana</string>
+    <string name="name_label">Namn (bana eller arrangör)</string>
+    <string name="sessions">Pass</string>
+    <string name="groups_label">Grupper, i körordning</string>
+    <string name="groups_hint">Separera med kommatecken, t.ex. Grön, Blå, Röd</string>
+    <string name="default_groups">Grön, Blå, Röd</string>
+    <string name="session_minutes">Pass (min)</string>
+    <string name="pause_minutes">Paus (min)</string>
+    <string name="sessions_per_group">Pass per grupp</string>
+    <string name="first_session">Första pass</string>
+    <string name="lunch_break">Lunchpaus</string>
+    <string name="lunch_at">Lunch kl.</string>
+    <string name="lunch_minutes">Lunch (min)</string>
+    <string name="save_trackday">Spara bandag</string>
+    <string name="error_location_not_ready">Din plats är inte tillgänglig än. Välj en bana i stället.</string>
+    <string name="error_no_place">Välj en bana eller använd din nuvarande plats.</string>
+    <string name="error_no_name">Ge bandagen ett namn.</string>
+    <string name="error_no_groups">Lägg till minst en grupp, separerade med kommatecken.</string>
+    <string name="error_session_length">Passlängden måste vara ett helt antal minuter.</string>
+    <string name="error_pause">Pausen måste vara ett helt antal minuter.</string>
+    <string name="error_sessions">Antal pass måste vara ett heltal.</string>
+    <string name="error_first_session">Skriv tiden för första passet som TT:MM, till exempel 09:00.</string>
+    <string name="error_lunch_time">Skriv lunchtiden som TT:MM, till exempel 13:00.</string>
+    <string name="error_lunch_length">Lunchens längd måste vara ett helt antal minuter.</string>
+    <string name="error_session_too_short">Passlängden måste vara mer än 0 minuter.</string>
+    <string name="error_negative_pause">Pausen kan inte vara negativ.</string>
+    <string name="error_no_sessions">Antal pass måste vara minst 1.</string>
+    <string name="error_lunch_too_short">Lunchen måste vara längre än 0 minuter.</string>
+    <string name="error_lunch_past_midnight">Dagen ryms inte före midnatt.</string>
+    <string name="error_sessions_past_midnight">Passen ryms inte före midnatt.</string>
+
+    <!-- Plan -->
+    <string name="forecast_outdated">Prognosen kunde inte uppdateras. Uppdatera</string>
+    <string name="delete_trackday">Ta bort bandag</string>
+    <string name="select_group_hint">Välj din grupp för att se dina pass och vilka däck du ska köra på.</string>
+    <string name="trackday_over">Alla dina pass är slut.</string>
+    <string name="delete_trackday_question">Ta bort bandag?</string>
+    <string name="delete_trackday_message">%1$s den %2$s tas bort.</string>
+    <string name="your_group">Din grupp</string>
+    <string name="forecast_loading">Hämtar prognosen från yr.no…</string>
+    <string name="forecast_failed">Kunde inte hämta prognosen: %1$s</string>
+    <string name="forecast_http_error">vädertjänsten svarade HTTP %1$d</string>
+    <string name="forecast_no_connection">ingen internetanslutning</string>
+    <string name="forecast_timeout">vädertjänsten svarade inte i tid</string>
+    <string name="try_again">Försök igen</string>
+    <string name="weather">%1$s %2$d °C</string>
+    <string name="dries_in">Torkar på %1$s</string>
+    <plurals name="duration_hours">
+        <item quantity="one">%1$d timme</item>
+        <item quantity="other">%1$d timmar</item>
+    </plurals>
+    <plurals name="duration_minutes">
+        <item quantity="one">%1$d minut</item>
+        <item quantity="other">%1$d minuter</item>
+    </plurals>
+    <string name="duration_hours_minutes">%1$s och %2$s</string>
+    <string name="wet_until">Blött till %1$s</string>
+    <string name="wet_beyond_forecast">Blött till prognosens slut</string>
+    <string name="switch_to">↻ Byt till %1$s</string>
+    <string name="session_number">Pass %1$d</string>
+    <plurals name="session_number_minutes_left">
+        <item quantity="one">Pass %1$d · %2$d minut kvar</item>
+        <item quantity="other">Pass %1$d · %2$d minuter kvar</item>
+    </plurals>
+    <plurals name="session_number_in_minutes">
+        <item quantity="one">Pass %1$d · om %2$d minut</item>
+        <item quantity="other">Pass %1$d · om %2$d minuter</item>
+    </plurals>
+    <plurals name="session_number_in_hours">
+        <item quantity="one">Pass %1$d · om %2$d timme</item>
+        <item quantity="other">Pass %1$d · om %2$d timmar</item>
+    </plurals>
+    <string name="lunch">Lunch</string>
+    <string name="tyre_rain">Regndäck</string>
+    <string name="tyre_slick">Slicks</string>
+    <string name="no_forecast">Ingen prognos</string>
+    <string name="no_forecast_for_time">Ingen prognos för den här tiden</string>
+    <string name="no_rain">Inget regn</string>
+    <string name="up_to_rate">Upp till %1$.1f mm/h</string>
+
+    <!-- Sync with pr.pico.sh -->
+    <string name="sync_title">Synkplats</string>
+    <string name="sync_target_error">Skriv som repo:slug, med bokstäver, siffror, - och _</string>
+    <string name="sync_loading">Hämtar bandagar från pr.pico.sh…</string>
+    <string name="sync_failed">Kunde inte hämta bandagarna från pr.pico.sh: %1$s. Visar de som är sparade på telefonen.</string>
+    <string name="sync_no_connection">ingen internetanslutning</string>
+    <string name="sync_timeout">pr.pico.sh svarade inte i tid</string>
+    <string name="sync_server_error">pr.pico.sh svarade \"%1$s\"</string>
+    <string name="sync_bad_data">bandagarna där gick inte att läsa (%1$s)</string>
+    <string name="not_saved">Inte sparat</string>
+    <string name="not_saved_message">Ändringen kunde inte sparas på pr.pico.sh: %1$s. Inget ändrades.</string>
+</resources>
