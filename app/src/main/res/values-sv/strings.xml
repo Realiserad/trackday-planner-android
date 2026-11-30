@@ -105,6 +105,8 @@
     <!-- Plan -->
     <string name="forecast_outdated">Prognosen kunde inte uppdateras. Uppdatera</string>
     <string name="delete_trackday">Ta bort bandag</string>
+    <string name="navigate">Navigera</string>
+    <string name="no_navigation_app">Ingen app för navigering hittades.</string>
     <string name="select_group_hint">Välj din grupp för att se dina pass och vilka däck du ska köra på.</string>
     <string name="trackday_over">Alla dina pass är slut.</string>
     <string name="delete_trackday_question">Ta bort bandag?</string>

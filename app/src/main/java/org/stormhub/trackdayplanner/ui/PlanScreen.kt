@@ -1,8 +1,12 @@
 package org.stormhub.trackdayplanner.ui
 
 import android.app.Activity
+import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.ContextWrapper
+import android.content.Intent
+import android.net.Uri
+import android.widget.Toast
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -65,6 +69,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
@@ -151,6 +156,10 @@ fun PlanScreen(vm: MainViewModel, trackdayId: String, onBack: () -> Unit, onEdit
                                     )
                                 }
                             }
+                        }
+                        val context = LocalContext.current
+                        IconButton(onClick = { context.navigateTo(td.latitude, td.longitude) }) {
+                            Icon(painterResource(R.drawable.ic_navigate), contentDescription = stringResource(R.string.navigate))
                         }
                         IconButton(onClick = { onEdit(td) }) { Icon(Icons.Filled.Edit, contentDescription = stringResource(R.string.edit_trackday)) }
                         IconButton(onClick = { confirmDelete = true }) { Icon(Icons.Filled.Delete, contentDescription = stringResource(R.string.delete_trackday)) }
@@ -327,6 +336,29 @@ private fun LightStatusBarIcons(light: Boolean) {
         controller?.isAppearanceLightStatusBars = !light && !darkTheme
         onDispose { controller?.isAppearanceLightStatusBars = !darkTheme }
     }
+}
+
+/**
+ * Starts turn-by-turn navigation by car from the phone's location to the given point, in Google Maps if it is
+ * installed. Other apps also claim navigation links (Uber, for one), so Google Maps is asked directly first.
+ * Falls back to driving directions on Google Maps in any app that opens web links if no app handles navigation.
+ */
+private fun Context.navigateTo(latitude: Double, longitude: Double) {
+    val navigationUri = Uri.parse("google.navigation:q=$latitude,$longitude&mode=d")
+    val googleMaps = Intent(Intent.ACTION_VIEW, navigationUri).setPackage("com.google.android.apps.maps")
+    val navigation = Intent(Intent.ACTION_VIEW, navigationUri)
+    val directions = Intent(
+        Intent.ACTION_VIEW,
+        Uri.parse("https://www.google.com/maps/dir/?api=1&destination=$latitude,$longitude&travelmode=driving"),
+    )
+    for (intent in listOf(googleMaps, navigation, directions)) {
+        try {
+            startActivity(intent)
+            return
+        } catch (_: ActivityNotFoundException) {
+        }
+    }
+    Toast.makeText(this, R.string.no_navigation_app, Toast.LENGTH_LONG).show()
 }
 
 private tailrec fun Context.findActivity(): Activity? = when (this) {

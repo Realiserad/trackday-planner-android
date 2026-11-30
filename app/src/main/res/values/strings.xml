@@ -120,6 +120,8 @@
     <!-- Plan -->
     <string name="forecast_outdated">The forecast couldn\'t be updated. Refresh</string>
     <string name="delete_trackday">Delete trackday</string>
+    <string name="navigate">Navigate</string>
+    <string name="no_navigation_app">No app for navigation found.</string>
     <string name="select_group_hint">Select your group to see your sessions and which tyres to use.</string>
     <string name="trackday_over">All your sessions are over.</string>
     <string name="delete_trackday_question">Delete trackday?</string>

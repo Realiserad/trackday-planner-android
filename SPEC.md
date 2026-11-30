@@ -156,8 +156,12 @@ earlier than riders on pure race slicks.
 
 ## Showing the tyres
 
-At the top of the trackday, the title bar (back, edit and delete) and the track name and date are shown on
-top of a photo of the track, darkened at the top and bottom so the icons and text are readable. The photos show
+At the top of the trackday, the title bar (back, navigate, edit and delete) and the track name and date are shown
+on top of a photo of the track, darkened at the top and bottom so the icons and text are readable. Navigate
+starts turn-by-turn navigation by car from the phone's location to the trackday's location in Google Maps, or
+in another navigation app if Google Maps isn't installed. If no app can navigate, driving directions on Google
+Maps are opened as a web link instead, and if nothing can open that either, a message says that no app for
+navigation was found. The photos show
 the track itself in a wide view, not individual bikes, cars or the paddock. The photo belongs to the built-in
 track within 3 km of the trackday; Falkenbergs Motorbana, Gelleråsen Arena, Kinnekulle Ring (a drone shot),
 Mantorp Park, Padborg Park, Rudskogen Motorsenter and Sturup Raceway have photos of their own. Trackdays
