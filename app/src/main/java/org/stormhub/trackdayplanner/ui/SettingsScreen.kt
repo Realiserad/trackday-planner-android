@@ -39,6 +39,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -178,10 +182,11 @@ fun SettingsScreen(
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(stringResource(R.string.developed_by))
-                    Text(
-                        if (commitHash.isEmpty()) stringResource(R.string.built_from_unknown_commit)
-                        else stringResource(R.string.built_from_commit, commitHash),
-                    )
+                    if (commitHash.isEmpty()) {
+                        Text(stringResource(R.string.built_from_unknown_commit))
+                    } else {
+                        Text(codeStyled(stringResource(R.string.built_from_commit, commitHash), commitHash))
+                    }
                 }
             },
             confirmButton = { TextButton(onClick = { showAbout = false }) { Text(stringResource(R.string.ok)) } },
@@ -198,6 +203,23 @@ internal fun SettingCard(title: String, content: @Composable ColumnScope.() -> U
             Text(title, style = MaterialTheme.typography.titleLarge.copy(fontSize = 20.sp, lineHeight = 26.sp))
             content()
         }
+    }
+}
+
+/** [text] with [code] in it set like inline code: a monospace font on a shaded background. */
+@Composable
+private fun codeStyled(text: String, code: String): AnnotatedString = buildAnnotatedString {
+    append(text)
+    val start = text.indexOf(code)
+    if (start >= 0) {
+        addStyle(
+            SpanStyle(
+                fontFamily = FontFamily.Monospace,
+                background = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.1f),
+            ),
+            start,
+            start + code.length,
+        )
     }
 }
 

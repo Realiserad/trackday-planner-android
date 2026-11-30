@@ -198,8 +198,9 @@ In the top-right corner of the settings are two icon buttons, **Licenses** (a do
 info icon).
 
 **About** opens a dialog that says "Developed by Bastian Fredriksson" and "Built from commit" followed by the
-short git commit hash the app was built from. If the app wasn't built from a git checkout, it says "Built from an
-unknown commit". OK closes the dialog.
+short git commit hash the app was built from, set like inline code (a monospace font on a shaded background). The
+hash is the one the git hooks recorded at the last commit or checkout; if they haven't recorded one, it says
+"Built from an unknown commit". OK closes the dialog.
 
 **Licenses** opens the licenses on a screen of their own, each in a card with rounded corners, and the back
 button returns to the settings:
