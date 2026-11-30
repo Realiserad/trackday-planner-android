@@ -19,7 +19,8 @@ tests in `app/src/test/`.
 ./gradlew testDebugUnitTest assembleDebug
 ```
 
-The Android SDK path is set in `local.properties`. The APK ends up in
+The Android SDK path is set in `local.properties`. Run `prek install` once after cloning: its git hooks write the
+current commit hash to `app/commit-hash.txt`, which the build bundles into the app for the About dialog. The APK ends up in
 `app/build/outputs/apk/debug/app-debug.apk`. Add or update tests in `app/src/test/` for changes to the
 schedule, weather parsing, drying model or tyre planning.
 

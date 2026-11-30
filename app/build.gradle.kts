@@ -6,15 +6,12 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
-/** The commit the app is built from, shown under About in the settings. Empty if it isn't a git checkout. */
-val commitHash: String = try {
-    providers.exec {
-        commandLine("git", "rev-parse", "--short", "HEAD")
-        isIgnoreExitValue = true
-    }.standardOutput.asText.get().trim()
-} catch (e: Exception) {
-    ""
-}
+/**
+ * The commit the app is built from, shown under About in the settings. The prek hooks in
+ * .pre-commit-config.yaml write it to commit-hash.txt; empty if they haven't run.
+ */
+val commitHash: String = providers.fileContents(layout.projectDirectory.file("commit-hash.txt"))
+    .asText.orNull?.trim() ?: ""
 
 /** The patch request on pr.pico.sh to keep the trackdays in until the racer sets another one in the settings. */
 val defaultSyncLocation: String = providers.fileContents(rootProject.layout.projectDirectory.file("sync-location.txt"))

@@ -3,3 +3,6 @@
 build/
 local.properties
 *.apk
+
+# Written by the prek hooks in .pre-commit-config.yaml.
+app/commit-hash.txt
