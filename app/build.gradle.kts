@@ -13,9 +13,21 @@ plugins {
 val commitHash: String = providers.fileContents(layout.projectDirectory.file("commit-hash.txt"))
     .asText.orNull?.trim() ?: ""
 
-/** The patch request on pr.pico.sh to keep the trackdays in until the racer sets another one in the settings. */
+/**
+ * The patch request on pr.pico.sh to keep the trackdays in until the racer sets another one in the settings. Debug
+ * builds use the one in sync-location.txt; release builds, which are the ones published, always use the official one.
+ */
 val defaultSyncLocation: String = providers.fileContents(rootProject.layout.projectDirectory.file("sync-location.txt"))
     .asText.orNull?.trim()?.ifEmpty { null } ?: "trackday-planner:test"
+val officialSyncLocation = "trackday-planner:official"
+
+/**
+ * The private SSH key the app pushes to pr.pico.sh with, in OpenSSH format. It is kept out of git; the release
+ * workflow and F-Droid's build recipe write it to pico-key.txt before building.
+ */
+val picoPrivateKey: String = providers.fileContents(rootProject.layout.projectDirectory.file("pico-key.txt"))
+    .asText.orNull?.trim()?.ifEmpty { null }
+    ?: throw GradleException("pico-key.txt is missing: put the private SSH key for pr.pico.sh in it.")
 
 android {
     namespace = "org.stormhub.trackdayplanner"
@@ -25,15 +37,21 @@ android {
         applicationId = "org.stormhub.trackdayplanner"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0"
+        // F-Droid reads these from this file at each release tag, so they must stay literals. The version code is
+        // MAJOR*10000 + MINOR*100 + PATCH, and the release tag is v followed by the version name.
+        versionCode = 10000
+        versionName = "1.0.0"
         buildConfigField("String", "COMMIT_HASH", "\"$commitHash\"")
-        buildConfigField("String", "DEFAULT_SYNC_LOCATION", "\"$defaultSyncLocation\"")
+        buildConfigField("String", "PICO_PRIVATE_KEY", "\"${picoPrivateKey.replace("\n", "\\n")}\\n\"")
     }
 
     buildTypes {
+        debug {
+            buildConfigField("String", "DEFAULT_SYNC_LOCATION", "\"$defaultSyncLocation\"")
+        }
         release {
             isMinifyEnabled = false
+            buildConfigField("String", "DEFAULT_SYNC_LOCATION", "\"$officialSyncLocation\"")
         }
     }
 

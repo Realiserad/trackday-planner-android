@@ -24,6 +24,16 @@ current commit hash to `app/commit-hash.txt`, which the build bundles into the a
 `app/build/outputs/apk/debug/app-debug.apk`. Add or update tests in `app/src/test/` for changes to the
 schedule, weather parsing, drying model or tyre planning.
 
+## Releases
+
+The app is published on F-Droid, which builds each tag `v<versionName>` itself (see Releases in SPEC.md). To release,
+bump `versionName` and `versionCode` in `app/build.gradle.kts` (keep them literals, F-Droid parses them), add
+`fastlane/metadata/android/{en-US,sv-SE}/changelogs/<versionCode>.txt`, commit, and push the tag.
+`.github/workflows/release.yml` checks the tag and builds it; it needs the secret `PICO_PRIVATE_KEY`. Release builds
+default to the sync location `trackday-planner:official`; debug builds use `sync-location.txt`.
+
+The build needs the private SSH key for pr.pico.sh in `pico-key.txt` (kept out of git). Never print it or commit it.
+
 ## Sync the phone after every change
 
 After **any** change to the app, build it, and if the build and tests pass, install the new APK on the phone

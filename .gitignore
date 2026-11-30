@@ -7,5 +7,5 @@ local.properties
 # Written by the prek hooks in .pre-commit-config.yaml.
 app/commit-hash.txt
 
-# The SSH key the app pushes to pr.pico.sh with; kept out of git.
-app/src/main/java/org/stormhub/trackdayplanner/sync/PicoKey.kt
+# The private SSH key the app pushes to pr.pico.sh with; kept out of git.
+pico-key.txt

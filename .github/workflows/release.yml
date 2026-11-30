@@ -1,0 +1,63 @@
+# Checks a release tag like v1.2.3 before F-Droid builds it. F-Droid finds new tags itself, builds the release from
+# source with the recipe in fdroiddata and publishes it on f-droid.org; this makes sure that the tag matches the
+# version in app/build.gradle.kts and that the release builds and passes the tests the way F-Droid will build it.
+#
+# Secrets:
+#   PICO_PRIVATE_KEY  The private SSH key for pr.pico.sh, as in pico-key.txt.
+
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check that the tag matches the version
+        run: |
+          name=$(sed -n 's/^\s*versionName = "\(.*\)"$/\1/p' app/build.gradle.kts)
+          code=$(sed -n 's/^\s*versionCode = \([0-9]*\)$/\1/p' app/build.gradle.kts)
+          if [[ "$GITHUB_REF_NAME" != "v$name" ]]; then
+            echo "::error::Tag $GITHUB_REF_NAME doesn't match versionName $name in app/build.gradle.kts; expected v$name."
+            exit 1
+          fi
+          if [[ ! "$name" =~ ^([0-9]+)\.([0-9]+)\.([0-9]+)$ ]]; then
+            echo "::error::versionName $name isn't of the form MAJOR.MINOR.PATCH."
+            exit 1
+          fi
+          expected=$(( 10#${BASH_REMATCH[1]} * 10000 + 10#${BASH_REMATCH[2]} * 100 + 10#${BASH_REMATCH[3]} ))
+          if (( 10#${BASH_REMATCH[2]} > 99 || 10#${BASH_REMATCH[3]} > 99 || code != expected )); then
+            echo "::error::versionCode $code doesn't match versionName $name; expected $expected (MAJOR*10000 + MINOR*100 + PATCH, minor and patch below 100)."
+            exit 1
+          fi
+
+      - name: Write the pr.pico.sh key and the commit hash
+        env:
+          PICO_PRIVATE_KEY: ${{ secrets.PICO_PRIVATE_KEY }}
+        run: |
+          if [[ -z "$PICO_PRIVATE_KEY" ]]; then
+            echo "::error::The secret PICO_PRIVATE_KEY isn't set."
+            exit 1
+          fi
+          printf '%s\n' "$PICO_PRIVATE_KEY" > pico-key.txt
+          scripts/write-commit-hash.sh
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: android-actions/setup-android@v4
+
+      - uses: gradle/actions/setup-gradle@v6
+
+      - name: Test and build the release
+        run: ./gradlew testReleaseUnitTest assembleRelease

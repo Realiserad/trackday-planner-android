@@ -44,8 +44,9 @@ Trackdays are always saved on the phone. They are also kept in a patch request o
 [pr.pico.sh](https://pr.pico.sh), a public patchbin that anyone can read, written `{repo}:{slug}` (letters,
 digits, `-` and `_`, and `/` in the slug; no dots, as pr.pico.sh reads `.2` or `.patch` at the end of a slug as a
 revision or a format). The patch request is the sync location in the settings. Until the racer changes it, it is
-the one in `sync-location.txt` in the project when the app was built, or `trackday-planner:test` if that file is
-missing or empty. If the sync location is cleared, the trackdays are only on the phone.
+`trackday-planner:official` in release builds (the ones published on F-Droid, see [Releases](#releases)). In debug builds it is the one in `sync-location.txt` in the project when the app was built,
+or `trackday-planner:test` if that file is missing or empty. If the sync location is cleared, the trackdays are only
+on the phone.
 
 - Each trackday is a JSON document of its own, `trackdays/<id>.json`, with the same fields as on the phone.
 - Every change is one commit: creating, editing and deleting a trackday, and selecting a group. The subject says
@@ -244,3 +245,18 @@ button returns to the settings:
 # Languages
 
 The languages "Svenska" and "English" are supported. The app uses the phone's language setting, but the racer can change it in the settings.
+
+# Releases
+
+The app is published on F-Droid, which builds it from source with the recipe in fdroiddata
+(`metadata/org.stormhub.trackdayplanner.yml`) and signs it with its own key. The version name `MAJOR.MINOR.PATCH`
+and version code `MAJOR*10000 + MINOR*100 + PATCH` (minor and patch below 100) are set in `app/build.gradle.kts`.
+A release is the tag `v` followed by the version name (e.g. `v1.2.3`); F-Droid finds new tags, reads the version from
+`app/build.gradle.kts` at the tag and builds it. The store listing and the changelog of each version code are in
+`fastlane/metadata/android/`, in English and Swedish.
+
+The private SSH key for pr.pico.sh is kept out of git, in `pico-key.txt`, which the build requires. The F-Droid
+recipe writes it before building, along with the commit hash for the About dialog.
+
+Pushing a tag also runs the release workflow (`.github/workflows/release.yml`), which checks that the tag matches the
+version and that the version code follows from the version name, and runs the unit tests and builds the release.
