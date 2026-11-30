@@ -44,6 +44,9 @@
     <string name="lunch_icon_meat">Kött</string>
     <string name="lunch_icon_soup">Soppa</string>
     <string name="lunch_icon_salad">Sallad</string>
+    <string name="session_reminders">Påminnelse inför pass</string>
+    <string name="session_reminders_explanation">Pip och vibration tre gånger 5 minuter före vart och ett av dina pass, och 15 minuter före ditt första pass efter lunch.</string>
+    <string name="alarm_permission_needed">Behörighet att schemalägga alarm behövs för att den här funktionen ska fungera.</string>
     <string name="about">Om appen</string>
     <string name="developed_by">Utvecklad av Bastian Fredriksson</string>
     <string name="built_from_commit">Byggd från commit %1$s</string>

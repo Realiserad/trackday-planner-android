@@ -48,6 +48,13 @@ class TrackdayRepository(context: Context) {
         prefs.edit().putString("lunchIcon", icon.name).apply()
     }
 
+    /** Whether to beep and vibrate before the racer's sessions. Off by default. */
+    fun loadSessionReminders(): Boolean = prefs.getBoolean("sessionReminders", false)
+
+    fun saveSessionReminders(enabled: Boolean) {
+        prefs.edit().putBoolean("sessionReminders", enabled).apply()
+    }
+
     /**
      * The patch request on pr.pico.sh the trackdays are kept in, or null to keep them only on the phone. Until one
      * is set in the settings, it is the one in `sync-location.txt` when the app was built.

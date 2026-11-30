@@ -188,7 +188,7 @@ Sun
 ## Settings
 
 The settings button on the home screen opens the settings on a screen of their own: the language, the theme, the rain
-threshold, the lunch icon and the sync location, each in a card of its own with rounded corners. The sync location
+threshold, the lunch icon, the session reminder and the sync location, each in a card of its own with rounded corners. The sync location
 card, titled "Sync location", has only a text field labelled "repo:slug" holding the patch request on pr.pico.sh
 the trackdays are kept in. A change is saved as soon as it is made, and the back button returns to the home
 screen. A rain threshold that isn't a number above 0, or a sync location that isn't written as `{repo}:{slug}`, is
@@ -199,6 +199,20 @@ The **theme** card, below the language, has three choices: "Dark theme", "Light 
 the status and navigation bar icons, as soon as it is made. On Android 12 and later the colours follow the
 phone's wallpaper (Material You) in both themes. The tyre colours (rain, slicks, no forecast, lunch) and the
 group colours are the same in both themes.
+
+The **session reminder** card, below the lunch icon, has a switch, off by default. When it is on, the phone beeps
+and vibrates three times (at the same time) 5 minutes before each of the racer's sessions, and 15 minutes before
+the racer's first session after lunch, on every saved trackday where a group is selected. The reminders go off
+even when the app is closed, the screen is off or the phone has been restarted. The beeps use the alarm volume, so
+they are heard even when the phone is on silent. The reminders follow the trackdays as they are on the phone: when
+a trackday is created, edited, deleted or loaded from pr.pico.sh, or another group is selected, the reminders
+change with it. A reminder is skipped if its session has already started (e.g. when the phone was off).
+
+The reminders need the phone's permission to schedule exact alarms ("Alarms & reminders"), which the racer gives
+in the phone's settings. If it isn't given when the switch is turned on, the app opens that setting. If the racer
+returns without allowing it, the switch stays off and a toast says "Permission to schedule alarms needed for this
+feature to work.". If the permission is taken away later, the reminders still go off, but may be several minutes
+late.
 
 In the top-right corner of the settings are two icon buttons, **Licenses** (a document icon) and **About** (an
 info icon).

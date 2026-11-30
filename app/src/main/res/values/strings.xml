@@ -47,6 +47,9 @@
     <string name="lunch_icon_meat">Meat</string>
     <string name="lunch_icon_soup">Soup</string>
     <string name="lunch_icon_salad">Salad</string>
+    <string name="session_reminders">Session reminder</string>
+    <string name="session_reminders_explanation">Beep and vibrate three times 5 minutes before each of your sessions, and 15 minutes before your first session after lunch.</string>
+    <string name="alarm_permission_needed">Permission to schedule alarms needed for this feature to work.</string>
     <string name="about">About</string>
     <string name="developed_by">Developed by Bastian Fredriksson</string>
     <string name="built_from_commit">Built from commit %1$s</string>

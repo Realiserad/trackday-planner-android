@@ -12,6 +12,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -26,6 +27,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
@@ -55,7 +57,10 @@ import org.stormhub.trackdayplanner.model.LunchIcon
 import org.stormhub.trackdayplanner.model.WetRule
 import org.stormhub.trackdayplanner.sync.PatchbinTarget
 
-/** Every change is saved straight away; an invalid rain threshold is not saved. */
+/**
+ * Every change is saved straight away; an invalid rain threshold is not saved. [sessionReminders] is held by the
+ * caller, as turning it on may first need the racer to allow exact alarms.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SettingsScreen(
@@ -63,11 +68,13 @@ fun SettingsScreen(
     language: AppLanguage,
     theme: AppTheme,
     lunchIcon: LunchIcon,
+    sessionReminders: Boolean,
     syncTarget: PatchbinTarget?,
     onRuleChange: (WetRule) -> Unit,
     onLanguageChange: (AppLanguage) -> Unit,
     onThemeChange: (AppTheme) -> Unit,
     onLunchIconChange: (LunchIcon) -> Unit,
+    onSessionRemindersChange: (Boolean) -> Unit,
     onSyncTargetChange: (PatchbinTarget?) -> Unit,
     onLicenses: () -> Unit,
     onBack: () -> Unit,
@@ -172,6 +179,28 @@ fun SettingsScreen(
                             },
                         )
                     }
+                }
+            }
+            SettingCard(stringResource(R.string.session_reminders)) {
+                Row(
+                    Modifier
+                        .fillMaxWidth()
+                        .toggleable(
+                            value = sessionReminders,
+                            role = Role.Switch,
+                            onValueChange = onSessionRemindersChange,
+                        ),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        stringResource(R.string.session_reminders_explanation),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier
+                            .weight(1f)
+                            .padding(end = 12.dp),
+                    )
+                    Switch(checked = sessionReminders, onCheckedChange = null)
                 }
             }
             SettingCard(stringResource(R.string.sync_title)) {

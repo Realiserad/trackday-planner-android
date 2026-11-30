@@ -22,6 +22,7 @@ import org.stormhub.trackdayplanner.location.lastKnownLocation
 import org.stormhub.trackdayplanner.model.LunchIcon
 import org.stormhub.trackdayplanner.model.Trackday
 import org.stormhub.trackdayplanner.model.WetRule
+import org.stormhub.trackdayplanner.reminder.SessionReminders
 import org.stormhub.trackdayplanner.sync.Patchbin
 import org.stormhub.trackdayplanner.sync.PatchbinTarget
 import org.stormhub.trackdayplanner.sync.TrackdayFiles
@@ -288,7 +289,10 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
 
     private fun persist() {
         val snapshot = _trackdays.value
-        viewModelScope.launch(io) { repository.save(snapshot) }
+        viewModelScope.launch(io) {
+            repository.save(snapshot)
+            SessionReminders.schedule(getApplication(), snapshot)
+        }
     }
 
     companion object {
