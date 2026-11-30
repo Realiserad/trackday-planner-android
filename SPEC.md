@@ -16,8 +16,12 @@ Trackdays are saved on the phone, and can also be kept on pr.pico.sh (see
 [Storing trackdays on pr.pico.sh](#storing-trackdays-on-prpicosh)); there is no other online trackday database.
 A saved trackday is found if it is on the search date and within 50 km 
 of the phone. If the location isn't available or isn't allowed, every
-saved trackday on that date is shown. Other upcoming saved trackdays are 
-listed below the search result.
+saved trackday on that date is shown.
+
+The home screen shows the search result under **Current trackday**. Below it, the other saved trackdays from today
+onwards are listed under **Upcoming trackdays**, soonest first, in a list that scrolls on its own while the current
+trackday stays in place. Each trackday shows its date, the time of the first session and, for the current trackday,
+the distance from the phone.
 
 ## Creating a trackday
 

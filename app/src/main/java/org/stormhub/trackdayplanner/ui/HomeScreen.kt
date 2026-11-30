@@ -66,7 +66,9 @@ fun HomeScreen(vm: MainViewModel, onOpen: (Trackday) -> Unit, onCreate: () -> Un
     }
 
     val found = vm.search(trackdays, targetDate, location)
-    val others = trackdays.filter { td -> td.date >= LocalDate.now() && found.none { it.trackday.id == td.id } }
+    val upcoming = trackdays
+        .filter { td -> td.date >= LocalDate.now() && found.none { it.trackday.id == td.id } }
+        .sortedWith(compareBy({ it.date }, { it.firstSession }))
 
     Scaffold(
         topBar = {
@@ -87,15 +89,13 @@ fun HomeScreen(vm: MainViewModel, onOpen: (Trackday) -> Unit, onCreate: () -> Un
             )
         },
     ) { padding ->
-        LazyColumn(
-            modifier = Modifier.fillMaxSize().padding(padding),
-            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 96.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            item {
+        Column(Modifier.fillMaxSize().padding(padding)) {
+            Column(
+                modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
                 Column {
-                    Text(stringResource(R.string.trackdays_on), style = MaterialTheme.typography.labelLarge)
-                    Text(targetDate.format(DATE_FORMAT).replaceFirstChar { it.uppercase() }, style = MaterialTheme.typography.headlineSmall)
+                    Text(stringResource(R.string.current_trackday), style = MaterialTheme.typography.titleMedium)
                     if (targetDate != LocalDate.now()) {
                         Text(stringResource(R.string.showing_tomorrow), style = MaterialTheme.typography.bodySmall)
                     }
@@ -122,29 +122,38 @@ fun HomeScreen(vm: MainViewModel, onOpen: (Trackday) -> Unit, onCreate: () -> Un
                         SyncState.Off, SyncState.Loaded -> {}
                     }
                 }
-            }
-            if (found.isEmpty()) {
-                item {
+                if (found.isEmpty()) {
                     Card(modifier = Modifier.fillMaxWidth()) {
                         Column(Modifier.padding(16.dp)) {
                             Text(stringResource(R.string.no_trackday_found), style = MaterialTheme.typography.titleMedium)
+                            val date = targetDate.format(DATE_FORMAT)
                             Text(
-                                if (location is LocationState.Found) stringResource(R.string.no_trackday_nearby, SEARCH_RADIUS_KM.toInt())
-                                else stringResource(R.string.no_trackday_on_date),
+                                if (location is LocationState.Found) stringResource(R.string.no_trackday_nearby, SEARCH_RADIUS_KM.toInt(), date)
+                                else stringResource(R.string.no_trackday_on_date, date),
                                 style = MaterialTheme.typography.bodyMedium,
                             )
                             Spacer(Modifier.height(8.dp))
                             Button(onClick = onCreate) { Text(stringResource(R.string.create_trackday)) }
                         }
                     }
+                } else {
+                    found.forEach { TrackdayCard(it, highlighted = true, onClick = { onOpen(it.trackday) }) }
                 }
-            } else {
-                items(found, key = { it.trackday.id }) { TrackdayCard(it, highlighted = true, onClick = { onOpen(it.trackday) }) }
             }
-            if (others.isNotEmpty()) {
-                item { Text(stringResource(R.string.other_trackdays), style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(top = 8.dp)) }
-                items(others, key = { it.id }) { td ->
-                    TrackdayCard(SearchResult(td, null), highlighted = false, onClick = { onOpen(td) })
+            if (upcoming.isNotEmpty()) {
+                Text(
+                    stringResource(R.string.upcoming_trackdays),
+                    style = MaterialTheme.typography.titleMedium,
+                    modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 20.dp, bottom = 8.dp),
+                )
+                LazyColumn(
+                    modifier = Modifier.weight(1f).fillMaxWidth(),
+                    contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 96.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    items(upcoming, key = { it.id }) { td ->
+                        TrackdayCard(SearchResult(td, null), highlighted = false, onClick = { onOpen(td) })
+                    }
                 }
             }
         }
@@ -173,7 +182,7 @@ private fun TrackdayCard(result: SearchResult, highlighted: Boolean, onClick: ()
         Column(Modifier.padding(16.dp)) {
             Text(td.name, style = MaterialTheme.typography.titleMedium)
             val details = listOfNotNull(
-                if (!highlighted) td.date.format(DATE_FORMAT) else null,
+                td.date.format(DATE_FORMAT).replaceFirstChar { it.uppercase() },
                 stringResource(R.string.first_session_at, td.firstSession.format(TIME_FORMAT)),
                 result.distanceKm?.let { stringResource(R.string.km_away, it) },
             )
