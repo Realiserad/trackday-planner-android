@@ -83,11 +83,8 @@
 
     <!-- Edit trackday -->
     <string name="edit_trackday">Edit trackday</string>
-    <string name="current_location">Current location</string>
-    <string name="saved_location">Saved location</string>
     <string name="where">Where</string>
     <string name="choose_track">Choose track</string>
-    <string name="name_label">Name (track or organizer)</string>
     <string name="sessions">Sessions</string>
     <string name="groups_label">Groups, in running order</string>
     <string name="groups_hint">Separate with commas, e.g. Green, Blue, Red</string>
@@ -100,9 +97,7 @@
     <string name="lunch_at">Lunch at</string>
     <string name="lunch_minutes">Lunch (min)</string>
     <string name="save_trackday">Save trackday</string>
-    <string name="error_location_not_ready">Your location isn\'t available yet. Pick a track instead.</string>
-    <string name="error_no_place">Pick a track or use your current location.</string>
-    <string name="error_no_name">Give the trackday a name.</string>
+    <string name="error_no_place">Pick a track.</string>
     <string name="error_no_groups">Add at least one group, separated by commas.</string>
     <string name="error_session_length">Session length must be a whole number of minutes.</string>
     <string name="error_pause">Pause must be a whole number of minutes.</string>

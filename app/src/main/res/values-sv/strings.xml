@@ -68,11 +68,8 @@
 
     <!-- Edit trackday -->
     <string name="edit_trackday">Redigera bandag</string>
-    <string name="current_location">Nuvarande plats</string>
-    <string name="saved_location">Sparad plats</string>
     <string name="where">Var</string>
     <string name="choose_track">Välj bana</string>
-    <string name="name_label">Namn (bana eller arrangör)</string>
     <string name="sessions">Pass</string>
     <string name="groups_label">Grupper, i körordning</string>
     <string name="groups_hint">Separera med kommatecken, t.ex. Grön, Blå, Röd</string>
@@ -85,9 +82,7 @@
     <string name="lunch_at">Lunch kl.</string>
     <string name="lunch_minutes">Lunch (min)</string>
     <string name="save_trackday">Spara bandag</string>
-    <string name="error_location_not_ready">Din plats är inte tillgänglig än. Välj en bana i stället.</string>
-    <string name="error_no_place">Välj en bana eller använd din nuvarande plats.</string>
-    <string name="error_no_name">Ge bandagen ett namn.</string>
+    <string name="error_no_place">Välj en bana.</string>
     <string name="error_no_groups">Lägg till minst en grupp, separerade med kommatecken.</string>
     <string name="error_session_length">Passlängden måste vara ett helt antal minuter.</string>
     <string name="error_pause">Pausen måste vara ett helt antal minuter.</string>

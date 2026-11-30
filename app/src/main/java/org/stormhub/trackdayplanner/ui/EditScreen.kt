@@ -50,7 +50,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.stormhub.trackdayplanner.MainViewModel
 import org.stormhub.trackdayplanner.R
 import org.stormhub.trackdayplanner.data.KNOWN_TRACKS
-import org.stormhub.trackdayplanner.location.LocationState
 import org.stormhub.trackdayplanner.model.Trackday
 import org.stormhub.trackdayplanner.schedule.ScheduleException
 import org.stormhub.trackdayplanner.schedule.Scheduler
@@ -60,20 +59,19 @@ import java.time.LocalTime
 import java.time.ZoneOffset
 import java.util.UUID
 
-/** Values of `place` that aren't track names. */
-private const val CURRENT_LOCATION = "@current"
+/** Value of `place` for an existing trackday that isn't at one of the built-in tracks. */
 private const val SAVED_LOCATION = "@saved"
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun EditScreen(vm: MainViewModel, existing: Trackday?, onSaved: (Trackday) -> Unit, onBack: () -> Unit) {
-    val location by vm.location.collectAsStateWithLifecycle()
     val targetDate by vm.targetDate.collectAsStateWithLifecycle()
     val saving by vm.saving.collectAsStateWithLifecycle()
     val defaultGroups = stringResource(R.string.default_groups)
 
-    var place by rememberSaveable { mutableStateOf(if (existing != null) SAVED_LOCATION else "") }
-    var name by rememberSaveable { mutableStateOf(existing?.name ?: "") }
+    var place by rememberSaveable {
+        mutableStateOf(existing?.let { e -> KNOWN_TRACKS.find { it.name == e.name }?.name ?: SAVED_LOCATION } ?: "")
+    }
     var dateText by rememberSaveable { mutableStateOf((existing?.date ?: targetDate).toString()) }
     var groups by rememberSaveable { mutableStateOf(existing?.groups?.joinToString(", ") ?: defaultGroups) }
     var sessionLength by rememberSaveable { mutableStateOf((existing?.sessionMinutes ?: 20).toString()) }
@@ -92,16 +90,14 @@ fun EditScreen(vm: MainViewModel, existing: Trackday?, onSaved: (Trackday) -> Un
     fun save() {
         val coordinates: Pair<Double, Double>? = when (place) {
             SAVED_LOCATION -> existing?.let { it.latitude to it.longitude }
-            CURRENT_LOCATION -> (location as? LocationState.Found)?.let { it.latitude to it.longitude }
             else -> KNOWN_TRACKS.find { it.name == place }?.let { it.latitude to it.longitude }
         }
+        val name = if (place == SAVED_LOCATION) existing?.name.orEmpty() else place
         val groupList = groups.split(',').map { it.trim() }.filter { it.isNotEmpty() }.distinct()
         val first = parseTime(firstSession)
         val lunchAt = parseTime(lunchTime)
         val problem = when {
-            coordinates == null && place == CURRENT_LOCATION -> R.string.error_location_not_ready
             coordinates == null -> R.string.error_no_place
-            name.isBlank() -> R.string.error_no_name
             groupList.isEmpty() -> R.string.error_no_groups
             sessionLength.toIntOrNull() == null -> R.string.error_session_length
             pause.toIntOrNull() == null -> R.string.error_pause
@@ -162,34 +158,18 @@ fun EditScreen(vm: MainViewModel, existing: Trackday?, onSaved: (Trackday) -> Un
             Text(stringResource(R.string.where), style = MaterialTheme.typography.titleSmall)
             Box {
                 OutlinedButton(onClick = { placeMenu = true }, modifier = Modifier.fillMaxWidth()) {
-                    Text(placeLabel(place), modifier = Modifier.weight(1f))
+                    Text(placeLabel(place, existing), modifier = Modifier.weight(1f))
                     Icon(Icons.Filled.ArrowDropDown, contentDescription = null)
                 }
                 DropdownMenu(expanded = placeMenu, onDismissRequest = { placeMenu = false }) {
-                    if (existing != null) {
-                        DropdownMenuItem(text = { Text(stringResource(R.string.saved_location)) }, onClick = { place = SAVED_LOCATION; placeMenu = false })
+                    if (existing != null && KNOWN_TRACKS.none { it.name == existing.name }) {
+                        DropdownMenuItem(text = { Text(existing.name) }, onClick = { place = SAVED_LOCATION; placeMenu = false })
                     }
-                    DropdownMenuItem(
-                        text = { Text(stringResource(R.string.current_location)) },
-                        enabled = location is LocationState.Found,
-                        onClick = { place = CURRENT_LOCATION; placeMenu = false },
-                    )
                     KNOWN_TRACKS.forEach { track ->
-                        DropdownMenuItem(text = { Text(track.name) }, onClick = {
-                            if (name.isBlank() || KNOWN_TRACKS.any { it.name == name }) name = track.name
-                            place = track.name
-                            placeMenu = false
-                        })
+                        DropdownMenuItem(text = { Text(track.name) }, onClick = { place = track.name; placeMenu = false })
                     }
                 }
             }
-            OutlinedTextField(
-                value = name,
-                onValueChange = { name = it },
-                label = { Text(stringResource(R.string.name_label)) },
-                singleLine = true,
-                modifier = Modifier.fillMaxWidth(),
-            )
             OutlinedButton(onClick = { datePicker = true }, modifier = Modifier.fillMaxWidth()) {
                 Icon(Icons.Filled.DateRange, contentDescription = null)
                 Spacer(Modifier.width(8.dp))
@@ -272,10 +252,9 @@ fun EditScreen(vm: MainViewModel, existing: Trackday?, onSaved: (Trackday) -> Un
 }
 
 @Composable
-private fun placeLabel(place: String) = when (place) {
+private fun placeLabel(place: String, existing: Trackday?) = when (place) {
     "" -> stringResource(R.string.choose_track)
-    CURRENT_LOCATION -> stringResource(R.string.current_location)
-    SAVED_LOCATION -> stringResource(R.string.saved_location)
+    SAVED_LOCATION -> existing?.name.orEmpty()
     else -> place
 }
 

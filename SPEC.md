@@ -27,8 +27,7 @@ the distance from the phone.
 
 If no trackday is found, the racer can create a new one with these settings:
 
-- Location – one of the built-in tracks, or the phone's current location
-- Name (track or organizer)
+- Track – one of the built-in tracks, picked from a list. The trackday is named after the track.
 - Date (defaults to the search date)
 - Groups, in running order (e.g. green, blue, red)
 - Length of each session (e.g. 15 minutes)
