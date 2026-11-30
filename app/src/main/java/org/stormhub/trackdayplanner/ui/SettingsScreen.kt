@@ -50,6 +50,7 @@ import androidx.compose.ui.unit.sp
 import org.stormhub.trackdayplanner.BuildConfig
 import org.stormhub.trackdayplanner.R
 import org.stormhub.trackdayplanner.data.AppLanguage
+import org.stormhub.trackdayplanner.data.AppTheme
 import org.stormhub.trackdayplanner.model.LunchIcon
 import org.stormhub.trackdayplanner.model.WetRule
 import org.stormhub.trackdayplanner.sync.PatchbinTarget
@@ -60,10 +61,12 @@ import org.stormhub.trackdayplanner.sync.PatchbinTarget
 fun SettingsScreen(
     rule: WetRule,
     language: AppLanguage,
+    theme: AppTheme,
     lunchIcon: LunchIcon,
     syncTarget: PatchbinTarget?,
     onRuleChange: (WetRule) -> Unit,
     onLanguageChange: (AppLanguage) -> Unit,
+    onThemeChange: (AppTheme) -> Unit,
     onLunchIconChange: (LunchIcon) -> Unit,
     onSyncTargetChange: (PatchbinTarget?) -> Unit,
     onLicenses: () -> Unit,
@@ -71,6 +74,7 @@ fun SettingsScreen(
     commitHash: String = BuildConfig.COMMIT_HASH,
 ) {
     var selectedLanguage by rememberSaveable { mutableStateOf(language) }
+    var selectedTheme by rememberSaveable { mutableStateOf(theme) }
     var selectedLunchIcon by rememberSaveable { mutableStateOf(lunchIcon) }
     var threshold by rememberSaveable { mutableStateOf(formatDecimal(rule.thresholdMmPerHour)) }
     val thresholdValue = parseThreshold(threshold)
@@ -115,6 +119,22 @@ fun SettingsScreen(
                                 if (option != selectedLanguage) {
                                     selectedLanguage = option
                                     onLanguageChange(option)
+                                }
+                            },
+                        )
+                    }
+                }
+            }
+            SettingCard(stringResource(R.string.theme)) {
+                Column(Modifier.selectableGroup()) {
+                    AppTheme.entries.forEach { option ->
+                        RadioRow(
+                            text = themeName(option),
+                            selected = option == selectedTheme,
+                            onClick = {
+                                if (option != selectedTheme) {
+                                    selectedTheme = option
+                                    onThemeChange(option)
                                 }
                             },
                         )
@@ -244,6 +264,15 @@ private fun languageName(language: AppLanguage) = stringResource(
         AppLanguage.SYSTEM -> R.string.language_system
         AppLanguage.ENGLISH -> R.string.language_english
         AppLanguage.SWEDISH -> R.string.language_swedish
+    },
+)
+
+@Composable
+private fun themeName(theme: AppTheme) = stringResource(
+    when (theme) {
+        AppTheme.DARK -> R.string.theme_dark
+        AppTheme.LIGHT -> R.string.theme_light
+        AppTheme.SYSTEM -> R.string.theme_system
     },
 )
 

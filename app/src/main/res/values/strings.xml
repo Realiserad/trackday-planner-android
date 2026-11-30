@@ -35,6 +35,10 @@
     <string name="language_system">Phone\'s language</string>
     <string name="language_english" translatable="false">English</string>
     <string name="language_swedish" translatable="false">Svenska</string>
+    <string name="theme">Theme</string>
+    <string name="theme_dark">Dark theme</string>
+    <string name="theme_light">Light theme</string>
+    <string name="theme_system">Use phone setting</string>
     <string name="wet_track_rule">Wet track rule</string>
     <string name="wet_track_rule_explanation">A session needs rain tyres if it rains at least this much during the session, or if the track is still wet from earlier rain. How fast the track dries is estimated from the amount of rain, air temperature, wind, sun, humidity and whether bikes are on track.</string>
     <string name="rain_threshold">Rain threshold (mm/h)</string>

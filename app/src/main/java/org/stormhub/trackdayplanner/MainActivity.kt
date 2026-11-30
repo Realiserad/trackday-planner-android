@@ -21,7 +21,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import org.stormhub.trackdayplanner.data.AppLanguage
+import org.stormhub.trackdayplanner.data.AppTheme
 import org.stormhub.trackdayplanner.data.LanguageSettings
+import org.stormhub.trackdayplanner.data.ThemeSettings
 import org.stormhub.trackdayplanner.ui.EditScreen
 import org.stormhub.trackdayplanner.ui.HomeScreen
 import org.stormhub.trackdayplanner.ui.PlanScreen
@@ -31,12 +33,14 @@ import org.stormhub.trackdayplanner.ui.syncErrorText
 class MainActivity : ComponentActivity() {
     private val vm: MainViewModel by viewModels()
 
-    /** The language this activity was created with. */
+    /** The language and theme this activity was created with. */
     private lateinit var language: AppLanguage
+    private lateinit var appTheme: AppTheme
 
     override fun attachBaseContext(newBase: Context) {
         language = LanguageSettings.load(newBase)
-        super.attachBaseContext(LanguageSettings.wrap(newBase))
+        appTheme = ThemeSettings.load(newBase)
+        super.attachBaseContext(LanguageSettings.wrap(ThemeSettings.wrap(newBase)))
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -52,7 +56,7 @@ class MainActivity : ComponentActivity() {
     /** Back from [SettingsActivity] or another app: apply what was changed in the settings and load the trackdays again. */
     override fun onRestart() {
         super.onRestart()
-        if (LanguageSettings.load(this) != language) recreate() else vm.reloadSettings()
+        if (LanguageSettings.load(this) != language || ThemeSettings.load(this) != appTheme) recreate() else vm.reloadSettings()
     }
 }
 

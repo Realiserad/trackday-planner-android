@@ -32,6 +32,10 @@
     <!-- Settings -->
     <string name="language">Språk</string>
     <string name="language_system">Telefonens språk</string>
+    <string name="theme">Tema</string>
+    <string name="theme_dark">Mörkt tema</string>
+    <string name="theme_light">Ljust tema</string>
+    <string name="theme_system">Använd telefonens inställning</string>
     <string name="wet_track_rule">Regel för blöt bana</string>
     <string name="wet_track_rule_explanation">Ett pass kräver regndäck om det regnar minst så här mycket under passet, eller om banan fortfarande är blöt efter tidigare regn. Hur snabbt banan torkar uppskattas utifrån regnmängd, lufttemperatur, vind, sol, luftfuktighet och om det är motorcyklar på banan.</string>
     <string name="rain_threshold">Regngräns (mm/h)</string>

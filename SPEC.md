@@ -187,12 +187,18 @@ Sun
 
 ## Settings
 
-The settings button on the home screen opens the settings on a screen of their own: the language, the rain
+The settings button on the home screen opens the settings on a screen of their own: the language, the theme, the rain
 threshold, the lunch icon and the sync location, each in a card of its own with rounded corners. The sync location
 card, titled "Sync location", has only a text field labelled "repo:slug" holding the patch request on pr.pico.sh
 the trackdays are kept in. A change is saved as soon as it is made, and the back button returns to the home
 screen. A rain threshold that isn't a number above 0, or a sync location that isn't written as `{repo}:{slug}`, is
 marked as an error and not saved. An empty sync location keeps the trackdays only on the phone.
+
+The **theme** card, below the language, has three choices: "Dark theme", "Light theme" and "Use phone setting"
+(the default), which follows the phone's dark mode. The choice applies to every screen of the app, including
+the status and navigation bar icons, as soon as it is made. On Android 12 and later the colours follow the
+phone's wallpaper (Material You) in both themes. The tyre colours (rain, slicks, no forecast, lunch) and the
+group colours are the same in both themes.
 
 In the top-right corner of the settings are two icon buttons, **Licenses** (a document icon) and **About** (an
 info icon).
