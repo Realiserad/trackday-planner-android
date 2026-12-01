@@ -2,11 +2,19 @@
 #
 # The hash of a commit is only known once the commit has been made, so it is recorded after every git
 # operation that moves HEAD rather than before the commit. The build bundles it into the app.
-default_install_hook_types: [post-commit, post-checkout, post-merge, post-rewrite]
+default_install_hook_types: [pre-commit, post-commit, post-checkout, post-merge, post-rewrite]
 
 repos:
   - repo: local
     hooks:
+      # The English store description is generated from README.md; the Swedish one must be translated with it.
+      - id: sync-store-description
+        name: sync store description with README.md
+        entry: scripts/sync-store-description.py --pre-commit
+        language: system
+        files: ^(README\.md|fastlane/metadata/android/en-US/full_description\.txt)$
+        pass_filenames: false
+        stages: [pre-commit]
       - id: write-commit-hash
         name: write commit hash
         entry: scripts/write-commit-hash.sh

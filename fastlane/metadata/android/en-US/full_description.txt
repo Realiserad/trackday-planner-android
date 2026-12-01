@@ -1,11 +1,9 @@
-Trackday Planner tells a motorcycle road racer which tyres to use for each session of a trackday: slicks when
-the track is dry, or rain tyres when it is wet. It works out the schedule of the day for your group, and uses the
-radar nowcast and weather forecast from MET Norway, and how long the track takes to dry after rain, to tell whether
-the track will be dry or wet in each session.
+Trackday planning app for Android (currently only Scandinavian tracks supported).
+
+Has the following features:
 
 <ul>
-<li>Built-in tracks in the Nordic countries, with a button to navigate there</li>
-<li>Beeps and vibrates before each session</li>
-<li>Trackdays can be kept on pr.pico.sh, a public patchbin, so that several phones share them</li>
-<li>In English and Swedish</li>
+<li>Store and load trackdays from <a href="https://pr.pico.sh">pr.pico.sh</a>.</li>
+<li>The app calculates the time slots based on the selected group, and which tires to use based on <a href="http://yr.no">Yr</a> weather forecasts and some fancy math.</li>
+<li>Optionally beep when it's time to prepare the bike for the next session (enable in <i>Settings</i>).</li>
 </ul>

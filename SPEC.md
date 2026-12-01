@@ -251,10 +251,12 @@ and version code `MAJOR*10000 + MINOR*100 + PATCH` (minor and patch below 100) a
 A release is the tag `v` followed by the version name (e.g. `v1.2.3`); F-Droid finds new tags, reads the version from
 `app/build.gradle.kts` at the tag and builds it. The store listing (title, descriptions, icon and phone screenshots)
 and the changelog of each version code are in `fastlane/metadata/android/`, in English and Swedish. The icon is only
-in `en-US`, which F-Droid uses for every language.
+in `en-US`, which F-Droid uses for every language. The English full description is generated from `README.md` by
+`scripts/sync-store-description.py`, and the Swedish one is a translation of it.
 
 The private SSH key for pr.pico.sh is kept out of git, in `pico-key.txt`, which the build requires. The F-Droid
 recipe writes it before building, along with the commit hash for the About dialog.
 
 Pushing a tag also runs the release workflow (`.github/workflows/release.yml`), which checks that the tag matches the
-version and that the version code follows from the version name, and runs the unit tests and builds the release.
+version and that the version code follows from the version name, that the English store description matches
+`README.md`, and runs the unit tests and builds the release.

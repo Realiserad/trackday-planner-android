@@ -1,11 +1,9 @@
-Trackday Planner talar om för en roadracingförare vilka däck som ska användas i varje pass på en bandag: slicks
-när banan är torr, eller regndäck när den är blöt. Appen räknar ut dagens schema för din grupp, och använder
-radar- och väderprognoser från MET Norway, och hur lång tid banan tar på sig att torka efter regn, för att avgöra
-om banan är torr eller blöt i varje pass.
+App för att planera bandagar på Android (för närvarande stöds bara skandinaviska banor).
+
+Har följande funktioner:
 
 <ul>
-<li>Inbyggda banor i Norden, med en knapp för att navigera dit</li>
-<li>Piper och vibrerar inför varje pass</li>
-<li>Bandagar kan sparas på pr.pico.sh, en publik patchbin, så att flera telefoner delar dem</li>
-<li>På svenska och engelska</li>
+<li>Spara och läs in bandagar från <a href="https://pr.pico.sh">pr.pico.sh</a>.</li>
+<li>Appen räknar ut passtiderna utifrån vald grupp, och vilka däck som ska användas utifrån väderprognoser från <a href="http://yr.no">Yr</a> och lite avancerad matte.</li>
+<li>Kan pipa när det är dags att förbereda hojen inför nästa pass (slå på under <i>Inställningar</i>).</li>
 </ul>
