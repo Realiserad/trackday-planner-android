@@ -114,18 +114,6 @@
     <string name="forecast_timeout">vädertjänsten svarade inte i tid</string>
     <string name="try_again">Försök igen</string>
     <string name="weather">%1$s %2$d °C</string>
-    <string name="dries_in">Torkar på %1$s</string>
-    <plurals name="duration_hours">
-        <item quantity="one">%1$d timme</item>
-        <item quantity="other">%1$d timmar</item>
-    </plurals>
-    <plurals name="duration_minutes">
-        <item quantity="one">%1$d minut</item>
-        <item quantity="other">%1$d minuter</item>
-    </plurals>
-    <string name="duration_hours_minutes">%1$s och %2$s</string>
-    <string name="wet_until">Blött till %1$s</string>
-    <string name="wet_beyond_forecast">Blött till prognosens slut</string>
     <string name="switch_to">↻ Byt till %1$s</string>
     <string name="session_number">Pass %1$d</string>
     <plurals name="session_number_minutes_left">
@@ -144,7 +132,7 @@
     <string name="tyre_rain">Regndäck</string>
     <string name="tyre_slick">Slicks</string>
     <string name="no_forecast">Ingen prognos</string>
-    <string name="no_forecast_for_time">Ingen prognos för den här tiden</string>
+    <string name="no_forecast_yet">Ingen prognos ännu</string>
     <string name="no_rain">Inget regn</string>
     <string name="up_to_rate">Upp till %1$.1f mm/h</string>
 

@@ -171,10 +171,7 @@ Kinnekulle photo, supplied by the developer, they are freely licensed photos fro
 scrolls away with the sessions.
 
 Show the racer's sessions in order, with the time of each, which tyres to use, the heaviest rain
-expected and the weather (sun or clouds and the temperature). For sessions on rain tyres, also show on a line of its
-own how long a soaked track takes to dry, in hours and minutes (e.g. "Dries in 2 hours and 10 minutes" or "Dries in
-30 minutes"). If the track is still wet from earlier rain,
-show when it is expected to be dry. Show lunch in its place, with the **lunch icon**: coffee (☕, default), meat (🍖), soup (🍲) or salad (🥗). The
+expected and the weather (sun or clouds and the temperature). Show lunch in its place, with the **lunch icon**: coffee (☕, default), meat (🍖), soup (🍲) or salad (🥗). The
 racer can change the lunch icon in the settings. Mark where the racer has to switch tyres, and on the day itself, mark
 the next session and show when it starts, on the same line as the session number (e.g. "Session 3 · in 2 hours"): while it runs, the minutes left until it ends, rounded up (e.g. "5 minutes
 left"), otherwise the time until it starts, in minutes

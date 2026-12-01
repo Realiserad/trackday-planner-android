@@ -129,18 +129,6 @@
     <string name="forecast_timeout">the weather service didn\'t answer in time</string>
     <string name="try_again">Try again</string>
     <string name="weather">%1$s %2$d °C</string>
-    <string name="dries_in">Dries in %1$s</string>
-    <plurals name="duration_hours">
-        <item quantity="one">%1$d hour</item>
-        <item quantity="other">%1$d hours</item>
-    </plurals>
-    <plurals name="duration_minutes">
-        <item quantity="one">%1$d minute</item>
-        <item quantity="other">%1$d minutes</item>
-    </plurals>
-    <string name="duration_hours_minutes">%1$s and %2$s</string>
-    <string name="wet_until">Wet until %1$s</string>
-    <string name="wet_beyond_forecast">Wet to the end of the forecast</string>
     <string name="switch_to">↻ Switch to %1$s</string>
     <string name="session_number">Session %1$d</string>
     <plurals name="session_number_minutes_left">
@@ -159,7 +147,7 @@
     <string name="tyre_rain">Rain tyres</string>
     <string name="tyre_slick">Slicks</string>
     <string name="no_forecast">No forecast</string>
-    <string name="no_forecast_for_time">No forecast for this time</string>
+    <string name="no_forecast_yet">No forecast available yet</string>
     <string name="no_rain">No rain</string>
     <string name="up_to_rate">Up to %1$.1f mm/h</string>
 

@@ -206,7 +206,6 @@ fun PlanScreen(vm: MainViewModel, trackdayId: String, onBack: () -> Unit, onEdit
                             PlanRowCard(
                                 rows[i],
                                 untilStart = if (i == nextIndex) Duration.between(now, td.date.atTime(rows[i].slot.start)) else null,
-                                zone = zone,
                                 lunchIcon = lunchIcon,
                             )
                         }
@@ -426,7 +425,7 @@ private fun SwitchHint(tyre: Tyre) {
 }
 
 @Composable
-private fun PlanRowCard(row: PlanRow, untilStart: Duration?, zone: ZoneId, lunchIcon: LunchIcon) {
+private fun PlanRowCard(row: PlanRow, untilStart: Duration?, lunchIcon: LunchIcon) {
     val isNext = untilStart != null
     val style = tyreStyle(row.tyre)
     Card(
@@ -450,24 +449,9 @@ private fun PlanRowCard(row: PlanRow, untilStart: Duration?, zone: ZoneId, lunch
                 Column(Modifier.weight(1f), horizontalAlignment = Alignment.End) {
                     Text("${style.icon} ${stringResource(style.label)}", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, textAlign = TextAlign.End)
                     Text(rateText(row.maxRate), style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.End)
-                    if (row.waterMm != null && row.waterMm > 0.0) {
-                        Text(
-                            row.dryAt?.let { stringResource(R.string.wet_until, it.atZone(zone).toLocalTime().format(TIME_FORMAT)) }
-                                ?: stringResource(R.string.wet_beyond_forecast),
-                            style = MaterialTheme.typography.bodySmall,
-                            textAlign = TextAlign.End,
-                        )
-                    }
                     if (row.weather != null) {
                         Text(
                             stringResource(R.string.weather, if (row.weather.sunny) "☀" else "☁", row.weather.celsius.roundToInt()),
-                            style = MaterialTheme.typography.bodySmall,
-                            textAlign = TextAlign.End,
-                        )
-                    }
-                    if (row.tyre == Tyre.RAIN && row.dryingMinutes != null) {
-                        Text(
-                            stringResource(R.string.dries_in, durationText(row.dryingMinutes)),
                             style = MaterialTheme.typography.bodySmall,
                             textAlign = TextAlign.End,
                         )
@@ -504,23 +488,10 @@ private fun sessionTitle(number: Int, untilStart: Duration?, length: Duration): 
 
 private fun ceilMinutes(duration: Duration): Int = -Math.floorDiv(-duration.toMillis(), 60_000L).toInt()
 
-/** [totalMinutes] in hours and minutes: "2 hours and 10 minutes", "2 hours" or "30 minutes". */
-@Composable
-private fun durationText(totalMinutes: Int): String {
-    val hours = totalMinutes / 60
-    val minutes = totalMinutes % 60
-    val hoursText = pluralStringResource(R.plurals.duration_hours, hours, hours)
-    val minutesText = pluralStringResource(R.plurals.duration_minutes, minutes, minutes)
-    return when {
-        hours == 0 -> minutesText
-        minutes == 0 -> hoursText
-        else -> stringResource(R.string.duration_hours_minutes, hoursText, minutesText)
-    }
-}
 
 @Composable
 private fun rateText(rate: Double?) = when {
-    rate == null -> stringResource(R.string.no_forecast_for_time)
+    rate == null -> stringResource(R.string.no_forecast_yet)
     rate == 0.0 -> stringResource(R.string.no_rain)
     else -> stringResource(R.string.up_to_rate, rate)
 }

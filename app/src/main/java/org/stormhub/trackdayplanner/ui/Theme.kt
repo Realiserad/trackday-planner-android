@@ -39,7 +39,7 @@ data class TyreStyle(@StringRes val label: Int, val icon: String, val container:
 fun tyreStyle(tyre: Tyre?): TyreStyle = when (tyre) {
     Tyre.RAIN -> TyreStyle(R.string.tyre_rain, "🌧", Color(0xFF1E5AA8), Color.White)
     Tyre.SLICK -> TyreStyle(R.string.tyre_slick, "☀️", Color(0xFFFFC94A), Color(0xFF2B2100))
-    Tyre.UNKNOWN -> TyreStyle(R.string.no_forecast, "?", Color(0xFF9E9E9E), Color.Black)
+    Tyre.UNKNOWN -> TyreStyle(R.string.no_forecast, "📡", Color(0xFF9E9E9E), Color.Black)
     null -> TyreStyle(R.string.lunch, "", Color(0xFFE0E0E0), Color.Black)
 }
 
