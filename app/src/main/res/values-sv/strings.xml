@@ -49,8 +49,8 @@
     <string name="alarm_permission_needed">Behörighet att schemalägga alarm behövs för att den här funktionen ska fungera.</string>
     <string name="about">Om appen</string>
     <string name="developed_by">Utvecklad av Bastian Fredriksson</string>
-    <string name="built_from_commit">Byggd från commit %1$s</string>
-    <string name="built_from_unknown_commit">Byggd från en okänd commit</string>
+    <string name="version">Version %1$s</string>
+    <string name="open_on_github">Öppna på GitHub</string>
 
     <!-- Licenses -->
     <string name="licenses">Licenser</string>

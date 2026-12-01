@@ -28,7 +28,7 @@ tests in `app/src/test/`.
 
 The Android SDK path is set in `local.properties`. Run `prek install` once after cloning (and again when `default_install_hook_types`
 in `.pre-commit-config.yaml` changes): its git hooks keep the store description in sync and write the
-current commit hash to `app/commit-hash.txt`, which the build bundles into the app for the About dialog. The APK ends up in
+current commit hash to `app/commit-hash.txt`, which the build bundles into the app as `BuildConfig.COMMIT_HASH`. The APK ends up in
 `app/build/outputs/apk/debug/app-debug.apk`. Add or update tests in `app/src/test/` for changes to the
 schedule, weather parsing, drying model or tyre planning.
 

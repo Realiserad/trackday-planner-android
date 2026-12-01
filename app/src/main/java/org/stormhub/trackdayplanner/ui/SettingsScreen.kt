@@ -1,6 +1,9 @@
 package org.stormhub.trackdayplanner.ui
 
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
@@ -8,8 +11,11 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.requiredSize
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
@@ -38,13 +44,12 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -78,7 +83,7 @@ fun SettingsScreen(
     onSyncTargetChange: (PatchbinTarget?) -> Unit,
     onLicenses: () -> Unit,
     onBack: () -> Unit,
-    commitHash: String = BuildConfig.COMMIT_HASH,
+    versionName: String = BuildConfig.VERSION_NAME,
 ) {
     var selectedLanguage by rememberSaveable { mutableStateOf(language) }
     var selectedTheme by rememberSaveable { mutableStateOf(theme) }
@@ -225,20 +230,27 @@ fun SettingsScreen(
     }
 
     if (showAbout) {
+        val uriHandler = LocalUriHandler.current
         AlertDialog(
             onDismissRequest = { showAbout = false },
+            icon = { AppIcon() },
             title = { Text(stringResource(R.string.about)) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(stringResource(R.string.app_name), style = MaterialTheme.typography.titleMedium)
+                    Text(stringResource(R.string.version, versionName))
                     Text(stringResource(R.string.developed_by))
-                    if (commitHash.isEmpty()) {
-                        Text(stringResource(R.string.built_from_unknown_commit))
-                    } else {
-                        Text(codeStyled(stringResource(R.string.built_from_commit, commitHash), commitHash))
-                    }
                 }
             },
-            confirmButton = { TextButton(onClick = { showAbout = false }) { Text(stringResource(R.string.ok)) } },
+            confirmButton = {
+                // Both buttons in one row, as the dialog would otherwise put them together on the right.
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                    TextButton(onClick = { uriHandler.openUri("$REPOSITORY_URL/releases/tag/v$versionName") }) {
+                        Text(stringResource(R.string.open_on_github))
+                    }
+                    TextButton(onClick = { showAbout = false }) { Text(stringResource(R.string.ok)) }
+                }
+            },
         )
     }
 }
@@ -255,19 +267,26 @@ internal fun SettingCard(title: String, content: @Composable ColumnScope.() -> U
     }
 }
 
-/** [text] with [code] in it set like inline code: a monospace font on a shaded background. */
+private const val REPOSITORY_URL = "https://github.com/Realiserad/trackday-planner-android"
+
+/**
+ * The app's launcher icon, a circle like on the home screen. The launcher icon is an adaptive icon, which Compose
+ * can't draw, so it is put together from its parts: the 108 dp foreground on the background colour, of which the
+ * middle 72 dp shows.
+ */
 @Composable
-private fun codeStyled(text: String, code: String): AnnotatedString = buildAnnotatedString {
-    append(text)
-    val start = text.indexOf(code)
-    if (start >= 0) {
-        addStyle(
-            SpanStyle(
-                fontFamily = FontFamily.Monospace,
-                background = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.1f),
-            ),
-            start,
-            start + code.length,
+private fun AppIcon() {
+    Box(
+        modifier = Modifier
+            .size(64.dp)
+            .clip(CircleShape)
+            .background(colorResource(R.color.ic_launcher_background)),
+        contentAlignment = Alignment.Center,
+    ) {
+        Image(
+            painterResource(R.mipmap.ic_launcher_foreground),
+            contentDescription = null,
+            modifier = Modifier.requiredSize(64.dp * 108 / 72),
         )
     }
 }

@@ -222,10 +222,11 @@ late.
 In the top-right corner of the settings are two icon buttons, **Licenses** (a document icon) and **About** (an
 info icon).
 
-**About** opens a dialog that says "Developed by Bastian Fredriksson" and "Built from commit" followed by the
-short git commit hash the app was built from, set like inline code (a monospace font on a shaded background). The
-hash is the one the git hooks recorded at the last commit or checkout; if they haven't recorded one, it says
-"Built from an unknown commit". OK closes the dialog.
+**About** opens a dialog with the app's icon at the top, as a circle like on the home screen, followed by the name
+of the app ("Trackday Planner"), "Version" followed by the version name (e.g. "Version 1.2.3") and "Developed by
+Bastian Fredriksson". It has two buttons: **Open on GitHub**, on the left, opens the page of the release tag on GitHub
+(`https://github.com/Realiserad/trackday-planner-android/releases/tag/v1.2.3`) in the browser, and OK, on the right, closes
+the dialog.
 
 **Licenses** opens the licenses on a screen of their own, each in a card with rounded corners, and the back
 button returns to the settings:
@@ -255,7 +256,7 @@ in `en-US`, which F-Droid uses for every language. The English full description 
 `scripts/sync-store-description.py`, and the Swedish one is a translation of it.
 
 The private SSH key for pr.pico.sh is kept out of git, in `pico-key.txt`, which the build requires. The F-Droid
-recipe writes it before building, along with the commit hash for the About dialog.
+recipe writes it before building, along with the commit hash.
 
 Pushing a tag also runs the release workflow (`.github/workflows/release.yml`), which checks that the tag matches the
 version and that the version code follows from the version name, that the English store description matches
