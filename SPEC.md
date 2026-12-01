@@ -270,9 +270,11 @@ and the changelog of each version code are in `fastlane/metadata/android/`, in E
 in `en-US`, which is used for every language.
 
 There is no web page for the repository, only the repository itself. The QR code `fdroid/qr.png` holds the link
-`fdroidrepos://realiserad.github.io/trackday-planner-android/repo?fingerprint=…` (with the fingerprint above), which
-opens Droid-ify's "add repository" screen with the address and fingerprint filled in. The README shows the QR code and
-explains how to install the app.
+`https://fdroid.link/#https://realiserad.github.io/trackday-planner-android/repo?fingerprint=…` (with the
+fingerprint above). Scanned with Droid-ify's QR code scanner (under Repositories), it opens the "add repository" screen
+with the address and fingerprint filled in. Scanned with the phone's camera, it opens fdroid.link in the browser, whose
+"Add to F-Droid" button does the same. It is not an `fdroidrepos://` link, because Droid-ify's scanner can't read
+those. The README shows the QR code and explains how to install the app.
 
 The APK signing key and the repo signing key are kept out of git, in the GitHub Actions secrets `APK_KEYSTORE`,
 `APK_KEYSTORE_PASSWORD`, `REPO_KEYSTORE` and `REPO_KEYSTORE_PASSWORD`. They must never change: Android only updates
