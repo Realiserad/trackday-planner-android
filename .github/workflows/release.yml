@@ -39,9 +39,6 @@ jobs:
             exit 1
           fi
 
-      - name: Check that the store description matches README.md
-        run: scripts/sync-store-description.py --check
-
       - name: Write the pr.pico.sh key and the commit hash
         env:
           PICO_PRIVATE_KEY: ${{ secrets.PICO_PRIVATE_KEY }}

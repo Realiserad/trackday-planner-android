@@ -10,13 +10,6 @@ tests in `app/src/test/`.
   formulas, what is shown, settings), update SPEC.md in the same change so it still describes the app exactly.
   Remove or reword anything the change makes untrue.
 - `README.md` is written by a human. Never create, edit or delete it.
-- The F-Droid store description follows `README.md`. `fastlane/metadata/android/en-US/full_description.txt` is
-  generated from it by `scripts/sync-store-description.py`; never edit it by hand. Whenever `README.md` has changed
-  (check `git diff` and `git log` when you start), run the script, translate the result into
-  `fastlane/metadata/android/sv-SE/full_description.txt` (same HTML, wording from `res/values-sv/strings.xml`), and
-  check that both `short_description.txt` files still agree with `README.md`. Commit these together with
-  `README.md`: the pre-commit hook regenerates the English description and stops a commit that changes `README.md`
-  without the Swedish description, and the release workflow fails if the English description is out of date.
 - Every user-visible text goes in both `res/values/strings.xml` (English) and `res/values-sv/strings.xml`
   (Swedish).
 
@@ -27,8 +20,7 @@ tests in `app/src/test/`.
 ```
 
 The Android SDK path is set in `local.properties`. Run `prek install` once after cloning (and again when `default_install_hook_types`
-in `.pre-commit-config.yaml` changes): its git hooks keep the store description in sync and write the
-current commit hash to `app/commit-hash.txt`, which the build bundles into the app as `BuildConfig.COMMIT_HASH`. The APK ends up in
+in `.pre-commit-config.yaml` changes): its git hooks write the current commit hash to `app/commit-hash.txt`, which the build bundles into the app as `BuildConfig.COMMIT_HASH`. The APK ends up in
 `app/build/outputs/apk/debug/app-debug.apk`. Add or update tests in `app/src/test/` for changes to the
 schedule, weather parsing, drying model or tyre planning.
 
