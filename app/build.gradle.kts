@@ -39,8 +39,8 @@ android {
         targetSdk = 36
         // F-Droid reads these from this file at each release tag, so they must stay literals. The version code is
         // MAJOR*10000 + MINOR*100 + PATCH, and the release tag is v followed by the version name.
-        versionCode = 10000
-        versionName = "1.0.0"
+        versionCode = 10001
+        versionName = "1.0.1"
         buildConfigField("String", "COMMIT_HASH", "\"$commitHash\"")
         buildConfigField("String", "PICO_PRIVATE_KEY", "\"${picoPrivateKey.replace("\n", "\\n")}\\n\"")
     }

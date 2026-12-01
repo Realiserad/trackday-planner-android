@@ -249,8 +249,9 @@ The app is published on F-Droid, which builds it from source with the recipe in 
 (`metadata/org.stormhub.trackdayplanner.yml`) and signs it with its own key. The version name `MAJOR.MINOR.PATCH`
 and version code `MAJOR*10000 + MINOR*100 + PATCH` (minor and patch below 100) are set in `app/build.gradle.kts`.
 A release is the tag `v` followed by the version name (e.g. `v1.2.3`); F-Droid finds new tags, reads the version from
-`app/build.gradle.kts` at the tag and builds it. The store listing and the changelog of each version code are in
-`fastlane/metadata/android/`, in English and Swedish.
+`app/build.gradle.kts` at the tag and builds it. The store listing (title, descriptions, icon and phone screenshots)
+and the changelog of each version code are in `fastlane/metadata/android/`, in English and Swedish. The icon is only
+in `en-US`, which F-Droid uses for every language.
 
 The private SSH key for pr.pico.sh is kept out of git, in `pico-key.txt`, which the build requires. The F-Droid
 recipe writes it before building, along with the commit hash for the About dialog.

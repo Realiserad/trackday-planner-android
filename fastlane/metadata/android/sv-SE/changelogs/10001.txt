@@ -1,0 +1,2 @@
+Passen visar inte längre hur lång tid banan tar att torka.
+Pass utan prognos markeras med 📡 och "Ingen prognos ännu".

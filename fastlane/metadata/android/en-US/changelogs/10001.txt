@@ -1,0 +1,2 @@
+Sessions no longer show how long the track takes to dry.
+Sessions without a forecast are marked with 📡 and say "No forecast available yet".
