@@ -4,8 +4,7 @@
 repo_url: https://realiserad.github.io/trackday-planner-android/repo
 repo_name: Trackday Planner
 repo_description: >-
-  The official repository of Trackday Planner, the motorcycle trackday assistant by Bastian Fredriksson. Every
-  release is built from https://github.com/Realiserad/trackday-planner-android and signed by the developer.
+  The official repository of Trackday Planner, your motorcycle trackday assistant.
 repo_icon: icon.png
 
 # Keep every release in the repository rather than moving old ones to an archive.
