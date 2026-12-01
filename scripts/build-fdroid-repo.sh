@@ -1,11 +1,10 @@
 #!/bin/sh
-# Builds the website with the app's F-Droid repository, as published on GitHub Pages.
+# Builds the app's F-Droid repository, as published on GitHub Pages.
 #
 # Usage: scripts/build-fdroid-repo.sh APK_DIR OUT_DIR
 #
 #   APK_DIR  Directory with the signed APKs of every release to put in the repository.
-#   OUT_DIR  Directory to write the website to; it must not exist. The landing page is OUT_DIR/index.html and the
-#            repository OUT_DIR/repo.
+#   OUT_DIR  Directory to write the website to; it must not exist. The repository is OUT_DIR/repo.
 #
 # Needs fdroidserver (`fdroid`), a JDK and the Android SDK (ANDROID_HOME), and the environment variables
 #
@@ -44,5 +43,5 @@ cp "$REPO_KEYSTORE" "$work/repo.p12"
 
 mkdir -p "$out_dir"
 cp -R "$work/repo" "$out_dir/repo"
-cp "$root/fdroid/site/"* "$out_dir/"
-cp "$work/icon.png" "$out_dir/icon.png"
+# fdroidserver also makes a web page for the repository; only the repository is published.
+rm "$out_dir/repo/index.html" "$out_dir/repo/index.css" "$out_dir/repo/index.png"

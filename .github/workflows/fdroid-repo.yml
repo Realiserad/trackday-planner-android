@@ -1,6 +1,6 @@
-# Builds the app's F-Droid repository from the APKs attached to the GitHub releases and publishes it, with the landing
-# page that the QR code points to, on GitHub Pages (https://realiserad.github.io/trackday-planner-android/). Runs after
-# each release (release.yml), and can be run by hand to publish changes to the landing page or the store listing.
+# Builds the app's F-Droid repository from the APKs attached to the GitHub releases and publishes it on GitHub Pages
+# (https://realiserad.github.io/trackday-planner-android/repo). Runs after each release (release.yml), and can be run
+# by hand to publish changes to the store listing.
 #
 # Secrets:
 #   REPO_KEYSTORE           The PKCS12 keystore with the F-Droid repo signing key (alias trackday-planner-repo),

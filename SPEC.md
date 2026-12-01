@@ -263,20 +263,16 @@ runs the release workflow (`.github/workflows/release.yml`), which:
    release of the tag, as `trackday-planner-<versionName>.apk`, with the English changelog as release notes,
 3. runs the F-Droid repo workflow (`.github/workflows/fdroid-repo.yml`), which puts the APKs of every GitHub release
    in the repository with fdroidserver (`scripts/build-fdroid-repo.sh`, configured in `fdroid/`), signs it with the
-   repo key and publishes it on GitHub Pages. It can also be run by hand, to publish changes to the store listing or
-   the landing page.
+   repo key and publishes it on GitHub Pages. It can also be run by hand, to publish changes to the store listing.
 
 The store listing (title, short description of at most 80 characters, full description, icon and phone screenshots)
 and the changelog of each version code are in `fastlane/metadata/android/`, in English and Swedish. The icon is only
 in `en-US`, which is used for every language.
 
-The landing page, `https://realiserad.github.io/trackday-planner-android/` (`fdroid/site/`), shows the app's icon and
-summary and explains how to install it: get Droid-ify, add the repository with a button (an
-`fdroidrepos://…?fingerprint=…` link, which opens Droid-ify's "add repository" screen with the address and fingerprint
-filled in), then install the app (a `fdroid.app:org.stormhub.trackdayplanner` link opens it in Droid-ify). It also
-shows the address and fingerprint for adding the repository by hand and links to the APK and the source code. It is
-in English, or in Swedish if the browser's language is Swedish, and can be switched between them. The QR code
-`fdroid/site/qr.png` points to the landing page.
+There is no web page for the repository, only the repository itself. The QR code `fdroid/qr.png` holds the link
+`fdroidrepos://realiserad.github.io/trackday-planner-android/repo?fingerprint=…` (with the fingerprint above), which
+opens Droid-ify's "add repository" screen with the address and fingerprint filled in. The README shows the QR code and
+explains how to install the app.
 
 The APK signing key and the repo signing key are kept out of git, in the GitHub Actions secrets `APK_KEYSTORE`,
 `APK_KEYSTORE_PASSWORD`, `REPO_KEYSTORE` and `REPO_KEYSTORE_PASSWORD`. They must never change: Android only updates

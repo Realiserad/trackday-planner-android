@@ -18,18 +18,16 @@ Has the following features:
 
 # How to install?
 
-Scan the QR code with your phone, or open [realiserad.github.io/trackday-planner-android](https://realiserad.github.io/trackday-planner-android/):
-
-<p>
-  <img src="fdroid/site/qr.png" alt="QR code to the install page" width="200">
-</p>
-
-The page explains how to install the app with [Droid-ify](https://github.com/Droid-ify/client), which also keeps it up to date:
+The app is installed and kept up to date with [Droid-ify](https://github.com/Droid-ify/client):
 
 1. Install Droid-ify, if you don't have it.
-2. Tap *Add to Droid-ify* and then *Save* to add the Trackday Planner repository.
+2. Scan the QR code with your phone. Droid-ify opens with the Trackday Planner repository filled in; tap *Save*.
 3. Install Trackday Planner from Droid-ify.
 
-To add the repository by hand (works in F-Droid too), use the address `https://realiserad.github.io/trackday-planner-android/repo` and the fingerprint `AA9D5E3A0668BE834D2957CC0E2F442DF9C4577474FB10DE5655657F204C0B40`.
+<p>
+  <img src="fdroid/qr.png" alt="QR code that adds the Trackday Planner repository to Droid-ify" width="200">
+</p>
+
+If scanning doesn't open Droid-ify, add the repository by hand (works in F-Droid too) with the address `https://realiserad.github.io/trackday-planner-android/repo` and the fingerprint `AA9D5E3A0668BE834D2957CC0E2F442DF9C4577474FB10DE5655657F204C0B40`.
 
 You can also download the APK from the [latest release](https://github.com/Realiserad/trackday-planner-android/releases/latest).
