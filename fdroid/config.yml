@@ -10,7 +10,7 @@ repo_icon: icon.png
 # Keep every release in the repository rather than moving old ones to an archive.
 archive_older: 0
 
-# The repo signing key. Its fingerprint is in SPEC.md and in the links to add the repository; it must never change.
+# The repo signing key. Its fingerprint is in AGENTS.md and in the links to add the repository; it must never change.
 keystore: repo.p12
 repo_keyalias: trackday-planner-repo
 keystorepass:
