@@ -1,0 +1,13 @@
+# The app's entry in the F-Droid repository. The title, descriptions, icon, screenshots and changelogs are added from
+# fastlane/metadata/android/ by scripts/build-fdroid-repo.sh.
+Categories:
+  - Sports & Health
+License: MIT
+AuthorName: Bastian Fredriksson
+WebSite: https://github.com/Realiserad/trackday-planner-android
+SourceCode: https://github.com/Realiserad/trackday-planner-android
+IssueTracker: https://github.com/Realiserad/trackday-planner-android/issues
+Changelog: https://github.com/Realiserad/trackday-planner-android/releases
+
+AutoUpdateMode: None
+UpdateCheckMode: None

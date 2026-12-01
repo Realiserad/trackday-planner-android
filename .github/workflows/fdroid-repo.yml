@@ -1,0 +1,85 @@
+# Builds the app's F-Droid repository from the APKs attached to the GitHub releases and publishes it, with the landing
+# page that the QR code points to, on GitHub Pages (https://realiserad.github.io/trackday-planner-android/). Runs after
+# each release (release.yml), and can be run by hand to publish changes to the landing page or the store listing.
+#
+# Secrets:
+#   REPO_KEYSTORE           The PKCS12 keystore with the F-Droid repo signing key (alias trackday-planner-repo),
+#                           base64-encoded.
+#   REPO_KEYSTORE_PASSWORD  Its password, also the password of the key.
+
+name: F-Droid repo
+
+on:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 17
+
+      # fdroidserver uses apksigner from the build tools.
+      - uses: android-actions/setup-android@v4
+        with:
+          packages: "build-tools;36.0.0"
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install fdroidserver
+        run: pip install fdroidserver==2.4.6
+
+      - name: Download the APKs of every release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir apks
+          gh release list --limit 1000 --exclude-drafts --json tagName --jq '.[].tagName' | while read -r tag; do
+            gh release download "$tag" --pattern 'trackday-planner-*.apk' --dir apks
+          done
+          ls -l apks
+
+      - name: Build the repository
+        env:
+          REPO_KEYSTORE_BASE64: ${{ secrets.REPO_KEYSTORE }}
+          REPO_KEYSTORE_PASSWORD: ${{ secrets.REPO_KEYSTORE_PASSWORD }}
+        run: |
+          if [[ -z "$REPO_KEYSTORE_BASE64" || -z "$REPO_KEYSTORE_PASSWORD" ]]; then
+            echo "::error::The secrets REPO_KEYSTORE and REPO_KEYSTORE_PASSWORD must be set."
+            exit 1
+          fi
+          export REPO_KEYSTORE=$RUNNER_TEMP/repo.p12
+          printf '%s' "$REPO_KEYSTORE_BASE64" | base64 -d > "$REPO_KEYSTORE"
+          scripts/build-fdroid-repo.sh apks site
+          rm "$REPO_KEYSTORE"
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

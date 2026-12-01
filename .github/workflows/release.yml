@@ -1,9 +1,13 @@
-# Checks a release tag like v1.2.3 before F-Droid builds it. F-Droid finds new tags itself, builds the release from
-# source with the recipe in fdroiddata and publishes it on f-droid.org; this makes sure that the tag matches the
-# version in app/build.gradle.kts and that the release builds and passes the tests the way F-Droid will build it.
+# Publishes a release when a tag like v1.2.3 is pushed: checks that the tag matches the version in
+# app/build.gradle.kts, runs the tests, builds and signs the APK, attaches it to a GitHub release and then publishes
+# the F-Droid repository with it (fdroid-repo.yml).
 #
 # Secrets:
-#   PICO_PRIVATE_KEY  The private SSH key for pr.pico.sh, as in pico-key.txt.
+#   PICO_PRIVATE_KEY        The private SSH key for pr.pico.sh, as in pico-key.txt.
+#   APK_KEYSTORE            The PKCS12 keystore with the APK signing key (alias trackday-planner), base64-encoded.
+#   APK_KEYSTORE_PASSWORD   Its password, also the password of the key.
+#   REPO_KEYSTORE           The PKCS12 keystore with the F-Droid repo signing key, base64-encoded (see fdroid-repo.yml).
+#   REPO_KEYSTORE_PASSWORD  Its password.
 
 name: Release
 
@@ -18,10 +22,13 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-24.04
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v7
 
       - name: Check that the tag matches the version
+        id: version
         run: |
           name=$(sed -n 's/^\s*versionName = "\(.*\)"$/\1/p' app/build.gradle.kts)
           code=$(sed -n 's/^\s*versionCode = \([0-9]*\)$/\1/p' app/build.gradle.kts)
@@ -38,6 +45,13 @@ jobs:
             echo "::error::versionCode $code doesn't match versionName $name; expected $expected (MAJOR*10000 + MINOR*100 + PATCH, minor and patch below 100)."
             exit 1
           fi
+          changelog=fastlane/metadata/android/en-US/changelogs/$code.txt
+          if [[ ! -f "$changelog" ]]; then
+            echo "::error::$changelog is missing."
+            exit 1
+          fi
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+          echo "changelog=$changelog" >> "$GITHUB_OUTPUT"
 
       - name: Write the pr.pico.sh key and the commit hash
         env:
@@ -61,3 +75,42 @@ jobs:
 
       - name: Test and build the release
         run: ./gradlew testReleaseUnitTest assembleRelease
+
+      - name: Sign the APK
+        env:
+          APK_KEYSTORE: ${{ secrets.APK_KEYSTORE }}
+          APK_KEYSTORE_PASSWORD: ${{ secrets.APK_KEYSTORE_PASSWORD }}
+          APK: trackday-planner-${{ steps.version.outputs.name }}.apk
+        run: |
+          if [[ -z "$APK_KEYSTORE" || -z "$APK_KEYSTORE_PASSWORD" ]]; then
+            echo "::error::The secrets APK_KEYSTORE and APK_KEYSTORE_PASSWORD must be set."
+            exit 1
+          fi
+          build_tools=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n 1)
+          keystore=$RUNNER_TEMP/release.p12
+          printf '%s' "$APK_KEYSTORE" | base64 -d > "$keystore"
+          "$build_tools/apksigner" sign --ks "$keystore" --ks-key-alias trackday-planner \
+            --ks-pass env:APK_KEYSTORE_PASSWORD --out "$APK" app/build/outputs/apk/release/app-release-unsigned.apk
+          rm "$keystore"
+          "$build_tools/apksigner" verify --print-certs "$APK"
+
+      - name: Publish the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          APK: trackday-planner-${{ steps.version.outputs.name }}.apk
+          CHANGELOG: ${{ steps.version.outputs.changelog }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" "$APK" --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" "$APK" --verify-tag --title "$GITHUB_REF_NAME" --notes-file "$CHANGELOG"
+          fi
+
+  fdroid-repo:
+    needs: release
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/fdroid-repo.yml
+    secrets: inherit

@@ -23,7 +23,7 @@ val officialSyncLocation = "trackday-planner:official"
 
 /**
  * The private SSH key the app pushes to pr.pico.sh with, in OpenSSH format. It is kept out of git; the release
- * workflow and F-Droid's build recipe write it to pico-key.txt before building.
+ * workflow writes it to pico-key.txt before building.
  */
 val picoPrivateKey: String = providers.fileContents(rootProject.layout.projectDirectory.file("pico-key.txt"))
     .asText.orNull?.trim()?.ifEmpty { null }
@@ -37,8 +37,8 @@ android {
         applicationId = "org.stormhub.trackdayplanner"
         minSdk = 26
         targetSdk = 36
-        // F-Droid reads these from this file at each release tag, so they must stay literals. The version code is
-        // MAJOR*10000 + MINOR*100 + PATCH, and the release tag is v followed by the version name.
+        // The release workflow reads these from this file at each release tag, so they must stay literals. The version
+        // code is MAJOR*10000 + MINOR*100 + PATCH, and the release tag is v followed by the version name.
         versionCode = 10001
         versionName = "1.0.1"
         buildConfigField("String", "COMMIT_HASH", "\"$commitHash\"")

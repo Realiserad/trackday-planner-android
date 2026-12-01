@@ -1,1 +1,1 @@
-Your motorcycle trackday assistant. Keep track of the schedule, plan your tire changes and get notified when your next session is about to start.
+Your motorcycle trackday assistant: schedule, tire plan and session reminders

@@ -1,0 +1,21 @@
+# Configuration of the app's own F-Droid repository, built by scripts/build-fdroid-repo.sh and published on
+# GitHub Pages. See https://f-droid.org/docs/Setup_an_F-Droid_App_Repo/ and the example config.yml in fdroidserver.
+
+repo_url: https://realiserad.github.io/trackday-planner-android/repo
+repo_name: Trackday Planner
+repo_description: >-
+  The official repository of Trackday Planner, the motorcycle trackday assistant by Bastian Fredriksson. Every
+  release is built from https://github.com/Realiserad/trackday-planner-android and signed by the developer.
+repo_icon: icon.png
+
+# Keep every release in the repository rather than moving old ones to an archive.
+archive_older: 0
+
+# The repo signing key. Its fingerprint is in SPEC.md and in the links to add the repository; it must never change.
+keystore: repo.p12
+repo_keyalias: trackday-planner-repo
+keystorepass:
+  env: REPO_KEYSTORE_PASSWORD
+keypass:
+  env: REPO_KEYSTORE_PASSWORD
+keydname: CN=Trackday Planner F-Droid repo, O=Trackday Planner, C=SE

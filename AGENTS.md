@@ -26,13 +26,22 @@ schedule, weather parsing, drying model or tyre planning.
 
 ## Releases
 
-The app is published on F-Droid, which builds each tag `v<versionName>` itself (see Releases in SPEC.md). To release,
-bump `versionName` and `versionCode` in `app/build.gradle.kts` (keep them literals, F-Droid parses them), add
-`fastlane/metadata/android/{en-US,sv-SE}/changelogs/<versionCode>.txt`, commit, and push the tag.
-`.github/workflows/release.yml` checks the tag and builds it; it needs the secret `PICO_PRIVATE_KEY`. Release builds
-default to the sync location `trackday-planner:official`; debug builds use `sync-location.txt`.
+The app is published in its own F-Droid repository on GitHub Pages, for Droid-ify, and on GitHub releases (see
+Releases in SPEC.md). To release, bump `versionName` and `versionCode` in `app/build.gradle.kts` (keep them literals,
+the release workflow parses them), add `fastlane/metadata/android/{en-US,sv-SE}/changelogs/<versionCode>.txt`,
+commit, and push the tag `v<versionName>`. `.github/workflows/release.yml` checks the tag, builds and signs the APK,
+creates the GitHub release and then runs `.github/workflows/fdroid-repo.yml`, which publishes the repository. The
+store listing is in `fastlane/metadata/android/` (short descriptions at most 80 characters); the repository's
+configuration and the landing page are in `fdroid/`. Release builds default to the sync location
+`trackday-planner:official`; debug builds use `sync-location.txt`.
 
-The build needs the private SSH key for pr.pico.sh in `pico-key.txt` (kept out of git). Never print it or commit it.
+The build needs the private SSH key for pr.pico.sh in `pico-key.txt` (kept out of git). The workflows also need the
+signing keys in the GitHub secrets `APK_KEYSTORE`, `APK_KEYSTORE_PASSWORD`, `REPO_KEYSTORE` and
+`REPO_KEYSTORE_PASSWORD`. Never print keys or passwords or commit them, and never replace the signing keys: users
+could no longer update the app.
+
+To try the repository locally, sign a release APK into a directory and run `scripts/build-fdroid-repo.sh APK_DIR
+OUT_DIR` with fdroidserver installed and `REPO_KEYSTORE`/`REPO_KEYSTORE_PASSWORD` set.
 
 ## Sync the phone after every change
 

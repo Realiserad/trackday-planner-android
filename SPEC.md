@@ -44,7 +44,7 @@ Trackdays are always saved on the phone. They are also kept in a patch request o
 [pr.pico.sh](https://pr.pico.sh), a public patchbin that anyone can read, written `{repo}:{slug}` (letters,
 digits, `-` and `_`, and `/` in the slug; no dots, as pr.pico.sh reads `.2` or `.patch` at the end of a slug as a
 revision or a format). The patch request is the sync location in the settings. Until the racer changes it, it is
-`trackday-planner:official` in release builds (the ones published on F-Droid, see [Releases](#releases)). In debug builds it is the one in `sync-location.txt` in the project when the app was built,
+`trackday-planner:official` in release builds (the ones published, see [Releases](#releases)). In debug builds it is the one in `sync-location.txt` in the project when the app was built,
 or `trackday-planner:test` if that file is missing or empty. If the sync location is cleared, the trackdays are only
 on the phone.
 
@@ -246,16 +246,41 @@ The languages "Svenska" and "English" are supported. The app uses the phone's la
 
 # Releases
 
-The app is published on F-Droid, which builds it from source with the recipe in fdroiddata
-(`metadata/org.stormhub.trackdayplanner.yml`) and signs it with its own key. The version name `MAJOR.MINOR.PATCH`
-and version code `MAJOR*10000 + MINOR*100 + PATCH` (minor and patch below 100) are set in `app/build.gradle.kts`.
-A release is the tag `v` followed by the version name (e.g. `v1.2.3`); F-Droid finds new tags, reads the version from
-`app/build.gradle.kts` at the tag and builds it. The store listing (title, descriptions, icon and phone screenshots)
+The app is published in its own F-Droid repository on GitHub Pages, so that it can be installed and kept up to date
+with Droid-ify (or any other F-Droid client), and as an APK on each GitHub release.
+
+- Repository: `https://realiserad.github.io/trackday-planner-android/repo`
+- Fingerprint of the repo signing key: `AA9D5E3A0668BE834D2957CC0E2F442DF9C4577474FB10DE5655657F204C0B40`
+- SHA-256 of the APK signing certificate: `BE7491BB94050084740DA6A43AC604C7DD52971F9F07C6C9F838726E8979F028`
+
+The version name `MAJOR.MINOR.PATCH` and version code `MAJOR*10000 + MINOR*100 + PATCH` (minor and patch below 100)
+are set in `app/build.gradle.kts`. A release is the tag `v` followed by the version name (e.g. `v1.2.3`). Pushing it
+runs the release workflow (`.github/workflows/release.yml`), which:
+
+1. checks that the tag matches the version, that the version code follows from the version name and that the
+   changelog of the version code exists,
+2. runs the unit tests and builds the release, signs the APK with the developer's key and attaches it to the GitHub
+   release of the tag, as `trackday-planner-<versionName>.apk`, with the English changelog as release notes,
+3. runs the F-Droid repo workflow (`.github/workflows/fdroid-repo.yml`), which puts the APKs of every GitHub release
+   in the repository with fdroidserver (`scripts/build-fdroid-repo.sh`, configured in `fdroid/`), signs it with the
+   repo key and publishes it on GitHub Pages. It can also be run by hand, to publish changes to the store listing or
+   the landing page.
+
+The store listing (title, short description of at most 80 characters, full description, icon and phone screenshots)
 and the changelog of each version code are in `fastlane/metadata/android/`, in English and Swedish. The icon is only
-in `en-US`, which F-Droid uses for every language.
+in `en-US`, which is used for every language.
 
-The private SSH key for pr.pico.sh is kept out of git, in `pico-key.txt`, which the build requires. The F-Droid
-recipe writes it before building, along with the commit hash.
+The landing page, `https://realiserad.github.io/trackday-planner-android/` (`fdroid/site/`), shows the app's icon and
+summary and explains how to install it: get Droid-ify, add the repository with a button (an
+`fdroidrepos://…?fingerprint=…` link, which opens Droid-ify's "add repository" screen with the address and fingerprint
+filled in), then install the app (a `fdroid.app:org.stormhub.trackdayplanner` link opens it in Droid-ify). It also
+shows the address and fingerprint for adding the repository by hand and links to the APK and the source code. It is
+in English, or in Swedish if the browser's language is Swedish, and can be switched between them. The QR code
+`fdroid/site/qr.png` points to the landing page.
 
-Pushing a tag also runs the release workflow (`.github/workflows/release.yml`), which checks that the tag matches the
-version and that the version code follows from the version name, and runs the unit tests and builds the release.
+The APK signing key and the repo signing key are kept out of git, in the GitHub Actions secrets `APK_KEYSTORE`,
+`APK_KEYSTORE_PASSWORD`, `REPO_KEYSTORE` and `REPO_KEYSTORE_PASSWORD`. They must never change: Android only updates
+an app signed with the same key, and Droid-ify rejects a repository whose key doesn't match the fingerprint.
+
+The private SSH key for pr.pico.sh is kept out of git, in `pico-key.txt`, which the build requires. The release
+workflow writes it from the secret `PICO_PRIVATE_KEY` before building, along with the commit hash.
