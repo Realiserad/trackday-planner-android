@@ -26,6 +26,9 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v7
+        with:
+          # The release notes need the history and tags back to the previous release
+          fetch-depth: 0
 
       - name: Check that the tag matches the version
         id: version
@@ -51,7 +54,6 @@ jobs:
             exit 1
           fi
           echo "name=$name" >> "$GITHUB_OUTPUT"
-          echo "changelog=$changelog" >> "$GITHUB_OUTPUT"
 
       - name: Write the pr.pico.sh key and the commit hash
         env:
@@ -94,16 +96,22 @@ jobs:
           rm "$keystore"
           "$build_tools/apksigner" verify --print-certs "$APK"
 
+      - name: Write the release notes
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fish
+          scripts/create-changelog.fish "$GITHUB_REF_NAME" > "$RUNNER_TEMP/release-notes.md"
+          cat "$RUNNER_TEMP/release-notes.md"
+
       - name: Publish the GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
           APK: trackday-planner-${{ steps.version.outputs.name }}.apk
-          CHANGELOG: ${{ steps.version.outputs.changelog }}
         run: |
           if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
             gh release upload "$GITHUB_REF_NAME" "$APK" --clobber
           else
-            gh release create "$GITHUB_REF_NAME" "$APK" --verify-tag --title "$GITHUB_REF_NAME" --notes-file "$CHANGELOG"
+            gh release create "$GITHUB_REF_NAME" "$APK" --verify-tag --title "$GITHUB_REF_NAME" --notes-file "$RUNNER_TEMP/release-notes.md"
           fi
 
   fdroid-repo:

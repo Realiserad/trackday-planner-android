@@ -30,8 +30,10 @@ The app is published in its own F-Droid repository on GitHub Pages, for Droid-if
 Releases in SPEC.md). To release, bump `versionName` and `versionCode` in `app/build.gradle.kts` (keep them literals,
 the release workflow parses them), add `fastlane/metadata/android/{en-US,sv-SE}/changelogs/<versionCode>.txt`,
 commit, and push the tag `v<versionName>`. `.github/workflows/release.yml` checks the tag, builds and signs the APK,
-creates the GitHub release and then runs `.github/workflows/fdroid-repo.yml`, which publishes the repository. The
-store listing is in `fastlane/metadata/android/` (short descriptions at most 80 characters); the repository's
+creates the GitHub release with release notes from `scripts/create-changelog.fish TAG` (generated from the
+Conventional Commits since the previous tag, so write commit messages like `feat(plan): …` or `fix: …` for
+user-visible changes; the fastlane changelogs are only for F-Droid) and then runs `.github/workflows/fdroid-repo.yml`,
+which publishes the repository. The store listing is in `fastlane/metadata/android/` (short descriptions at most 80 characters); the repository's
 configuration and the QR code that adds it to Droid-ify are in `fdroid/`. Release builds default to the sync location
 `trackday-planner:official`; debug builds use `sync-location.txt`.
 

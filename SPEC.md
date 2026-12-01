@@ -260,7 +260,9 @@ runs the release workflow (`.github/workflows/release.yml`), which:
 1. checks that the tag matches the version, that the version code follows from the version name and that the
    changelog of the version code exists,
 2. runs the unit tests and builds the release, signs the APK with the developer's key and attaches it to the GitHub
-   release of the tag, as `trackday-planner-<versionName>.apk`, with the English changelog as release notes,
+   release of the tag, as `trackday-planner-<versionName>.apk`, with release notes written by
+   `scripts/create-changelog.fish` from the Conventional Commits since the previous tag (bug fixes, new features,
+   performance improvements, dependency updates and breaking changes, each linking to its commit),
 3. runs the F-Droid repo workflow (`.github/workflows/fdroid-repo.yml`), which puts the APKs of every GitHub release
    in the repository with fdroidserver (`scripts/build-fdroid-repo.sh`, configured in `fdroid/`), signs it with the
    repo key and publishes it on GitHub Pages. It can also be run by hand, to publish changes to the store listing.
